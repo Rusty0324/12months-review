@@ -1,1 +1,7 @@
 .DS_Store
+*.DNG
+*.dng
+*.HEIC
+*.heic
+*.PNG
+*.png

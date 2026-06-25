@@ -70,27 +70,48 @@
             box-shadow: 0 0 28px rgba(0, 255, 65, 0.6); transform: translateY(-2px); }
         .cta-btn span { display: inline-block; transition: transform 0.3s; }
         .cta-btn:hover span { transform: translateX(5px); }
+        /* ===== Disco / party lights (slide 1) ===== */
+        #disco { position: fixed; inset: -60%; z-index: 1; pointer-events: none; opacity: 0.55; animation: discoHue 9s linear infinite; }
+        #disco .beam { position: absolute; inset: 0; background: conic-gradient(from 0deg,
+            transparent 0 18deg, rgba(255,0,128,0.45) 18deg 30deg,
+            transparent 30deg 60deg, rgba(0,212,255,0.45) 60deg 72deg,
+            transparent 72deg 102deg, rgba(0,255,65,0.4) 102deg 114deg,
+            transparent 114deg 144deg, rgba(230,180,34,0.45) 144deg 156deg,
+            transparent 156deg 186deg, rgba(176,107,255,0.45) 186deg 198deg,
+            transparent 198deg 360deg);
+            animation: discoSpin 16s linear infinite; }
+        #disco .beam.b2 { animation: discoSpin 22s linear infinite reverse; mix-blend-mode: screen; opacity: 0.7; }
+        @keyframes discoSpin { to { transform: rotate(360deg); } }
+        @keyframes discoHue { to { filter: hue-rotate(360deg); } }
+        /* Portrait fireworks — a team member's face blooms like a firework */
+        .face-firework { position: absolute; width: 132px; height: 132px; margin-left: -66px; margin-top: -66px;
+            pointer-events: none; z-index: 6; transform-origin: center; animation: faceBloom 2.6s ease-out forwards; }
+        .face-firework img { width: 100%; height: 100%; object-fit: cover; border-radius: 50%;
+            -webkit-mask-image: radial-gradient(circle at 50% 45%, #000 66%, transparent 75%);
+            mask-image: radial-gradient(circle at 50% 45%, #000 66%, transparent 75%);
+            filter: drop-shadow(0 0 18px var(--glow, #fff)) drop-shadow(0 0 36px var(--glow, #fff)); }
+        @keyframes faceBloom {
+            0%   { opacity: 0; transform: scale(0.1); }
+            15%  { opacity: 0.5; transform: scale(1.35); }
+            30%  { transform: scale(1); }
+            70%  { opacity: 0.5; transform: scale(1) translateY(0); }
+            100% { opacity: 0; transform: scale(0.9) translateY(34px); }
+        }
         /* ===== Dancing frogs (slide 1, hugging the green border) ===== */
         #frogs { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
-        .dancing-frog { position: absolute; bottom: 14%; width: clamp(110px, 12vw, 170px); }
+        .dancing-frog { position: absolute; bottom: 12%; width: clamp(120px, 13vw, 185px); }
         /* Centred in each side gutter — between the screen edge and the green border */
         .dancing-frog.left  { left:  calc(25vw - 300px - 80px); }
         .dancing-frog.right { right: calc(25vw - 300px - 80px); transform: scaleX(-1); }
         .dancing-frog svg { width: 100%; height: auto; filter: drop-shadow(0 0 10px rgba(0, 255, 65, 0.5)); }
-        .frog-inner { transform-origin: bottom center; animation: frogMJ 2.4s ease-in-out infinite; }
-        .dancing-frog.right .frog-inner { animation-delay: 0.3s; }
-        @keyframes frogMJ {
-            0%   { transform: translateY(0) rotate(0deg); }
-            8%   { transform: translateY(-4px) rotate(-10deg) skewX(8deg); }      /* lean */
-            18%  { transform: translateY(-26px) rotate(0deg) scale(1.06, 0.94); } /* toe-pop */
-            28%  { transform: translateY(0) rotate(10deg) skewX(-8deg); }         /* lean back */
-            38%  { transform: translateY(-8px) translateX(10px) rotate(12deg); }  /* side kick */
-            48%  { transform: translateY(0) translateX(0) rotate(-360deg); }      /* spin */
-            58%  { transform: translateY(-8px) translateX(-10px) rotate(-372deg); }/* kick other way */
-            68%  { transform: translateY(0) rotate(-360deg); }
-            80%  { transform: translateY(-26px) rotate(-360deg) scale(0.94, 1.06); }/* jump */
-            92%  { transform: translateY(0) rotate(-350deg) skewX(6deg); }
-            100% { transform: translateY(0) rotate(-360deg); }
+        .frog-inner { transform-origin: bottom center; animation: frogGroove 1.7s ease-in-out infinite; }
+        .dancing-frog.right .frog-inner { animation-delay: 0.35s; }
+        @keyframes frogGroove {
+            0%, 100% { transform: translateY(0) rotate(-7deg) scale(1, 1); }
+            20%      { transform: translateY(-20px) rotate(0deg) scale(1.05, 0.95); }
+            40%      { transform: translateY(0) rotate(7deg) scale(0.95, 1.05); }
+            60%      { transform: translateY(-14px) rotate(0deg) scale(1.03, 0.97); }
+            80%      { transform: translateY(0) rotate(7deg) scale(0.97, 1.03); }
         }
         /* ===== Key People board (slide 2) ===== */
         .people-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 20px; margin-top: 14px; }
@@ -124,6 +145,103 @@
         .people-legend span span { margin-right: 5px; }
         .people-footer { text-align: center; margin-top: 18px; color: var(--kin-gold);
             font-style: italic; font-size: 1.1em; text-shadow: 0 0 12px rgba(230, 180, 34, 0.3); }
+        /* Avatar shout-out speech bubble (slide 2) */
+        .shout-bubble { display: none; position: absolute; bottom: 155px; right: 24px; max-width: 280px; z-index: 101;
+            background: linear-gradient(135deg, #1a1f3a, #11331f); border: 2px solid var(--cyber-green);
+            border-radius: 14px; padding: 14px 16px; color: var(--shiro-white); font-size: 0.9em; line-height: 1.5;
+            box-shadow: 0 0 22px rgba(0, 255, 65, 0.4); transform-origin: bottom right; }
+        .shout-bubble.show { display: block; animation: shoutPop 0.6s ease-out both, shoutBob 2.6s ease-in-out 0.6s infinite; }
+        .shout-bubble strong { color: var(--kin-gold); }
+        .shout-bubble::after { content: ''; position: absolute; bottom: -14px; right: 34px;
+            border: 14px solid transparent; border-top-color: var(--cyber-green); border-bottom: 0; }
+        .shout-bubble::before { content: ''; position: absolute; bottom: -10px; right: 36px; z-index: 1;
+            border: 12px solid transparent; border-top-color: #11331f; border-bottom: 0; }
+        @keyframes shoutPop { 0% { opacity: 0; transform: scale(0.3) translateY(25px); }
+            70% { transform: scale(1.08); } 100% { opacity: 1; transform: scale(1); } }
+        @keyframes shoutBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+        @media (max-width: 768px) { .shout-bubble { max-width: 200px; font-size: 0.78em; bottom: 130px; } }
+        /* My IBM Journey path (slide 3) */
+        .journey-track { display: flex; align-items: flex-start; justify-content: space-between;
+            position: relative; gap: 10px; margin-top: 22px; }
+        .journey-track::before { content: ''; position: absolute; top: 26px; left: 9%; right: 9%; height: 3px;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue), var(--kin-gold));
+            box-shadow: 0 0 10px rgba(0, 212, 255, 0.5); z-index: 0; border-radius: 2px; }
+        .journey-step { position: relative; z-index: 1; flex: 1; text-align: center; transition: transform 0.3s; }
+        .journey-step:hover { transform: translateY(-4px); }
+        .journey-node { width: 54px; height: 54px; margin: 0 auto 10px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center; font-size: 1.5em;
+            background: linear-gradient(135deg, #1a1f3a, #252b4a); border: 2px solid var(--cyber-green);
+            box-shadow: 0 0 14px rgba(0, 255, 65, 0.45); animation: nodePulse 2.6s ease-in-out infinite; }
+        .journey-step:nth-child(2) .journey-node { animation-delay: 0.3s; }
+        .journey-step:nth-child(3) .journey-node { animation-delay: 0.6s; }
+        .journey-step:nth-child(4) .journey-node { animation-delay: 0.9s; }
+        .journey-node.gold { border-color: var(--kin-gold); box-shadow: 0 0 18px rgba(230, 180, 34, 0.6); }
+        @keyframes nodePulse { 0%, 100% { box-shadow: 0 0 14px rgba(0, 255, 65, 0.45); }
+            50% { box-shadow: 0 0 26px rgba(0, 255, 65, 0.85); transform: scale(1.06); } }
+        .journey-step h4 { color: var(--kin-gold); font-size: 0.95em; margin-bottom: 4px; }
+        .journey-step p { color: var(--cyber-green); font-size: 0.78em; line-height: 1.4; opacity: 0.85; }
+        @media (max-width: 768px) { .journey-track { flex-wrap: wrap; gap: 18px; } .journey-track::before { display: none; }
+            .journey-step { flex: 0 0 44%; } }
+        .journey-step { cursor: pointer; }
+        .journey-step.active .journey-node { animation: none; transform: scale(1.16);
+            border-color: var(--kin-gold); box-shadow: 0 0 26px rgba(230, 180, 34, 0.85); }
+        .journey-step.active h4 { text-shadow: 0 0 10px rgba(230, 180, 34, 0.6); }
+        .journey-hint { text-align: center; color: var(--cyber-blue); font-size: 0.9em; margin-top: 16px; opacity: 0.85;
+            animation: hintPulse 2s ease-in-out infinite; }
+        @keyframes hintPulse { 0%, 100% { opacity: 0.6; } 50% { opacity: 1; } }
+        .journey-gallery { display: flex; flex-wrap: wrap; gap: 20px; justify-content: center; margin-top: 12px; }
+        .jg-title { width: 100%; text-align: center; color: var(--kin-gold); font-size: 1.05em; margin-bottom: 4px; }
+        .jg-empty { width: 100%; text-align: center; color: var(--cyber-green); opacity: 0.85; font-size: 0.95em; padding: 14px; }
+        /* Rotatable photo carousel (journey stage galleries) */
+        .carousel { width: 100%; max-width: 600px; margin: 12px auto 0; }
+        .carousel-frame { position: relative; width: 100%; height: 330px; border: 2px solid var(--cyber-green);
+            border-radius: 14px; background: #0a0e27; overflow: hidden; box-shadow: 0 0 20px rgba(0, 255, 65, 0.35);
+            display: flex; align-items: center; justify-content: center; perspective: 1000px; }
+        .carousel-frame img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; cursor: pointer; }
+        #carousel-img.spin { animation: photoSpin 0.5s ease-out; }
+        @keyframes photoSpin { from { opacity: 0; transform: rotateY(42deg) scale(0.9); }
+            to { opacity: 1; transform: rotateY(0) scale(1); } }
+        .carousel-btn { position: absolute; top: 50%; transform: translateY(-50%); width: 46px; height: 46px;
+            border-radius: 50%; background: rgba(26, 31, 58, 0.85); border: 2px solid var(--cyber-green);
+            color: var(--cyber-green); font-size: 18px; cursor: pointer; z-index: 2; display: flex;
+            align-items: center; justify-content: center; transition: all 0.2s; }
+        .carousel-btn:hover { background: var(--cyber-green); color: #0a0e27; box-shadow: 0 0 14px rgba(0, 255, 65, 0.6); }
+        .carousel-prev { left: 12px; } .carousel-next { right: 12px; }
+        .carousel-cap { text-align: center; color: var(--kin-gold); margin-top: 8px; min-height: 1.1em; font-size: 0.95em; }
+        .carousel-counter { text-align: center; color: var(--cyber-blue); margin-top: 4px; font-size: 0.85em; opacity: 0.8; }
+        .carousel-empty { color: var(--cyber-green); opacity: 0.85; font-size: 1em; text-align: center; padding: 20px; }
+        /* 3D Cover Flow */
+        .coverflow { position: relative; width: 100%; height: 440px; margin: 14px auto 0; perspective: 1300px; }
+        .cf-stage { position: absolute; inset: 0; transform-style: preserve-3d; }
+        .cf-item { position: absolute; left: 50%; top: 50%; width: 440px; height: 330px; margin: -165px 0 0 -220px;
+            display: flex; align-items: center; justify-content: center;
+            cursor: pointer; backface-visibility: hidden;
+            transition: transform 0.55s cubic-bezier(.25,.8,.3,1), opacity 0.5s, filter 0.5s; }
+        .cf-item img, .cf-item video { max-width: 100%; max-height: 100%; width: auto; height: auto; border-radius: 14px;
+            box-shadow: 0 14px 34px rgba(0, 0, 0, 0.55); transition: box-shadow 0.5s; }
+        .cf-item.cf-center img, .cf-item.cf-center video { box-shadow: 0 16px 42px rgba(0, 0, 0, 0.6), 0 0 42px rgba(0, 255, 65, 0.5); }
+        .coverflow .carousel-btn { z-index: 150; }
+        .coverflow .carousel-empty { position: absolute; inset: 0; align-items: center; justify-content: center; }
+        /* Highlight moments photo strip (slide 3) */
+        .moments { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; margin-top: 18px; }
+        .moment { width: clamp(210px, 31%, 310px); border-radius: 12px; overflow: hidden;
+            border: 2px solid var(--cyber-green); box-shadow: 0 0 16px rgba(0, 255, 65, 0.35);
+            transition: box-shadow 0.3s, border-color 0.3s, filter 0.3s;
+            animation: momentIn 0.7s cubic-bezier(.2,.8,.2,1.4) both, momentFloat 4.5s ease-in-out infinite; }
+        .moments .moment:nth-child(1) { animation-delay: 0.15s, 1.0s; }
+        .moments .moment:nth-child(2) { animation-delay: 0.35s, 1.35s; }
+        .moments .moment:nth-child(3) { animation-delay: 0.55s, 1.7s; }
+        .moment:hover { box-shadow: 0 0 32px rgba(0, 255, 65, 0.8); border-color: var(--kin-gold);
+            filter: brightness(1.08); animation-play-state: paused; }
+        .moment img { width: 100%; height: 200px; object-fit: cover; display: block;
+            animation: kenBurns 14s ease-in-out infinite alternate; }
+        .moment:hover img { animation-play-state: paused; }
+        @keyframes momentIn { from { opacity: 0; transform: translateY(34px) scale(0.85) rotate(-3deg); }
+            to { opacity: 1; transform: translateY(0) scale(1) rotate(0deg); } }
+        @keyframes momentFloat { 0%, 100% { transform: translateY(0) rotate(calc(var(--tilt, 1.6deg) * -1)); }
+            50% { transform: translateY(-13px) rotate(var(--tilt, 1.6deg)); } }
+        @keyframes kenBurns { from { transform: scale(1); } to { transform: scale(1.14); } }
+        .moment .cap { font-size: 0.82em; color: var(--cyber-blue); text-align: center; padding: 9px 6px; background: #1a1f3a; }
         @media (max-width: 768px) {
             .people-grid { grid-template-columns: repeat(2, 1fr); }
         }
@@ -424,83 +542,73 @@
 <body>
     <canvas id="matrix-canvas"></canvas>
     <div class="sakura-container" id="sakura-container"></div>
+    <!-- Disco / party lights (shown on slide 1) -->
+    <div id="disco"><div class="beam"></div><div class="beam b2"></div></div>
     <!-- Dancing frogs on the first page (peek out from the sides, behind the slide) -->
     <div id="frogs">
         <div class="dancing-frog left">
             <div class="frog-inner">
-                <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                    <!-- Feet -->
-                    <ellipse cx="46" cy="125" rx="22" ry="9" fill="#3a9e3f"/>
-                    <ellipse cx="94" cy="125" rx="22" ry="9" fill="#3a9e3f"/>
-                    <!-- Waving arms (behind body) -->
+                <svg viewBox="0 0 120 185" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="fadeL" cx="50%" cy="47%" r="56%">
+                            <stop offset="38%" stop-color="#ffffff" stop-opacity="1"/>
+                            <stop offset="76%" stop-color="#ffffff" stop-opacity="0.65"/>
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                        </radialGradient>
+                        <mask id="headMaskL" maskUnits="userSpaceOnUse"><rect x="6" y="-4" width="108" height="110" fill="url(#fadeL)"/></mask>
+                    </defs>
+                    <!-- Feet + legs -->
+                    <ellipse cx="42" cy="171" rx="17" ry="8" fill="#5c7d45"/>
+                    <ellipse cx="78" cy="171" rx="17" ry="8" fill="#5c7d45"/>
+                    <path d="M50 150 Q40 166 42 169" stroke="#6f9255" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M70 150 Q80 166 78 169" stroke="#6f9255" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <!-- Waving arms (smooth, behind torso) -->
                     <g>
-                        <path d="M 32 96 Q 16 86 11 67" stroke="#4aa636" stroke-width="11" fill="none" stroke-linecap="round"/>
-                        <circle cx="11" cy="65" r="8.5" fill="#5bb944"/>
-                        <animateTransform attributeName="transform" type="rotate" values="0 32 96;-50 32 96;12 32 96;-50 32 96;0 32 96" dur="1.1s" repeatCount="indefinite"/>
+                        <path d="M34 102 Q18 92 12 70" stroke="#6f9255" stroke-width="13" fill="none" stroke-linecap="round"/>
+                        <circle cx="12" cy="68" r="9" fill="#6f9255"/>
+                        <animateTransform attributeName="transform" type="rotate" values="-6 34 102;-28 34 102;6 34 102;-28 34 102;-6 34 102" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="1.6s" repeatCount="indefinite"/>
                     </g>
                     <g>
-                        <path d="M 108 96 Q 124 86 129 67" stroke="#4aa636" stroke-width="11" fill="none" stroke-linecap="round"/>
-                        <circle cx="129" cy="65" r="8.5" fill="#5bb944"/>
-                        <animateTransform attributeName="transform" type="rotate" values="0 108 96;50 108 96;-12 108 96;50 108 96;0 108 96" dur="1.1s" repeatCount="indefinite"/>
+                        <path d="M86 102 Q102 92 108 70" stroke="#6f9255" stroke-width="13" fill="none" stroke-linecap="round"/>
+                        <circle cx="108" cy="68" r="9" fill="#6f9255"/>
+                        <animateTransform attributeName="transform" type="rotate" values="6 86 102;28 86 102;-6 86 102;28 86 102;6 86 102" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="1.6s" repeatCount="indefinite"/>
                     </g>
-                    <!-- Squat Bufo body -->
-                    <ellipse cx="70" cy="92" rx="60" ry="46" fill="#5bb944"/>
-                    <ellipse cx="70" cy="104" rx="36" ry="30" fill="#d9f5c6"/>
-                    <!-- Subtle toad spots -->
-                    <ellipse cx="40" cy="78" rx="5" ry="4" fill="#46a338" opacity="0.5"/>
-                    <ellipse cx="98" cy="80" rx="6" ry="4" fill="#46a338" opacity="0.5"/>
-                    <ellipse cx="70" cy="68" rx="5" ry="3" fill="#46a338" opacity="0.45"/>
-                    <!-- Big eyes on top -->
-                    <circle cx="46" cy="42" r="24" fill="#5bb944"/>
-                    <circle cx="94" cy="42" r="24" fill="#5bb944"/>
-                    <circle cx="46" cy="44" r="16" fill="#ffffff"/>
-                    <circle cx="94" cy="44" r="16" fill="#ffffff"/>
-                    <circle cx="48" cy="46" r="9.5" fill="#16161d"/>
-                    <circle cx="92" cy="46" r="9.5" fill="#16161d"/>
-                    <circle cx="51" cy="42" r="3" fill="#ffffff"/>
-                    <circle cx="95" cy="42" r="3" fill="#ffffff"/>
-                    <!-- Nostrils, cheeks, wide smile -->
-                    <circle cx="63" cy="74" r="2" fill="#2e7a30"/>
-                    <circle cx="77" cy="74" r="2" fill="#2e7a30"/>
-                    <circle cx="34" cy="96" r="6" fill="#ff9bb0" opacity="0.4"/>
-                    <circle cx="106" cy="96" r="6" fill="#ff9bb0" opacity="0.4"/>
-                    <path d="M 38 92 Q 70 110 102 92" stroke="#2e7a30" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <!-- Torso + belly -->
+                    <ellipse cx="60" cy="116" rx="34" ry="42" fill="#6f9255"/>
+                    <ellipse cx="60" cy="126" rx="20" ry="26" fill="#d6e8bd"/>
+                    <!-- Frog photo as the head, clipped to a circle -->
+                    <image href="photos/frog.jpg" xlink:href="photos/frog.jpg" x="6" y="-4" width="108" height="110" preserveAspectRatio="xMidYMid slice" mask="url(#headMaskL)"/>
                 </svg>
             </div>
         </div>
         <div class="dancing-frog right">
             <div class="frog-inner">
-                <svg viewBox="0 0 140 140" xmlns="http://www.w3.org/2000/svg">
-                    <ellipse cx="46" cy="125" rx="22" ry="9" fill="#3a9e3f"/>
-                    <ellipse cx="94" cy="125" rx="22" ry="9" fill="#3a9e3f"/>
+                <svg viewBox="0 0 120 185" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <radialGradient id="fadeR" cx="50%" cy="47%" r="56%">
+                            <stop offset="38%" stop-color="#ffffff" stop-opacity="1"/>
+                            <stop offset="76%" stop-color="#ffffff" stop-opacity="0.65"/>
+                            <stop offset="100%" stop-color="#ffffff" stop-opacity="0"/>
+                        </radialGradient>
+                        <mask id="headMaskR" maskUnits="userSpaceOnUse"><rect x="6" y="-4" width="108" height="110" fill="url(#fadeR)"/></mask>
+                    </defs>
+                    <ellipse cx="42" cy="171" rx="17" ry="8" fill="#5c7d45"/>
+                    <ellipse cx="78" cy="171" rx="17" ry="8" fill="#5c7d45"/>
+                    <path d="M50 150 Q40 166 42 169" stroke="#6f9255" stroke-width="13" fill="none" stroke-linecap="round"/>
+                    <path d="M70 150 Q80 166 78 169" stroke="#6f9255" stroke-width="13" fill="none" stroke-linecap="round"/>
                     <g>
-                        <path d="M 32 96 Q 16 86 11 67" stroke="#4aa636" stroke-width="11" fill="none" stroke-linecap="round"/>
-                        <circle cx="11" cy="65" r="8.5" fill="#5bb944"/>
-                        <animateTransform attributeName="transform" type="rotate" values="0 32 96;-50 32 96;12 32 96;-50 32 96;0 32 96" dur="1.1s" repeatCount="indefinite"/>
+                        <path d="M34 102 Q18 92 12 70" stroke="#6f9255" stroke-width="13" fill="none" stroke-linecap="round"/>
+                        <circle cx="12" cy="68" r="9" fill="#6f9255"/>
+                        <animateTransform attributeName="transform" type="rotate" values="-6 34 102;-28 34 102;6 34 102;-28 34 102;-6 34 102" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="1.6s" repeatCount="indefinite"/>
                     </g>
                     <g>
-                        <path d="M 108 96 Q 124 86 129 67" stroke="#4aa636" stroke-width="11" fill="none" stroke-linecap="round"/>
-                        <circle cx="129" cy="65" r="8.5" fill="#5bb944"/>
-                        <animateTransform attributeName="transform" type="rotate" values="0 108 96;50 108 96;-12 108 96;50 108 96;0 108 96" dur="1.1s" repeatCount="indefinite"/>
+                        <path d="M86 102 Q102 92 108 70" stroke="#6f9255" stroke-width="13" fill="none" stroke-linecap="round"/>
+                        <circle cx="108" cy="68" r="9" fill="#6f9255"/>
+                        <animateTransform attributeName="transform" type="rotate" values="6 86 102;28 86 102;-6 86 102;28 86 102;6 86 102" keyTimes="0;0.25;0.5;0.75;1" calcMode="spline" keySplines="0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1;0.45 0 0.55 1" dur="1.6s" repeatCount="indefinite"/>
                     </g>
-                    <ellipse cx="70" cy="92" rx="60" ry="46" fill="#5bb944"/>
-                    <ellipse cx="70" cy="104" rx="36" ry="30" fill="#d9f5c6"/>
-                    <ellipse cx="40" cy="78" rx="5" ry="4" fill="#46a338" opacity="0.5"/>
-                    <ellipse cx="98" cy="80" rx="6" ry="4" fill="#46a338" opacity="0.5"/>
-                    <ellipse cx="70" cy="68" rx="5" ry="3" fill="#46a338" opacity="0.45"/>
-                    <circle cx="46" cy="42" r="24" fill="#5bb944"/>
-                    <circle cx="94" cy="42" r="24" fill="#5bb944"/>
-                    <circle cx="46" cy="44" r="16" fill="#ffffff"/>
-                    <circle cx="94" cy="44" r="16" fill="#ffffff"/>
-                    <circle cx="48" cy="46" r="9.5" fill="#16161d"/>
-                    <circle cx="92" cy="46" r="9.5" fill="#16161d"/>
-                    <circle cx="51" cy="42" r="3" fill="#ffffff"/>
-                    <circle cx="95" cy="42" r="3" fill="#ffffff"/>
-                    <circle cx="63" cy="74" r="2" fill="#2e7a30"/>
-                    <circle cx="77" cy="74" r="2" fill="#2e7a30"/>
-                    <circle cx="34" cy="96" r="6" fill="#ff9bb0" opacity="0.4"/>
-                    <circle cx="106" cy="96" r="6" fill="#ff9bb0" opacity="0.4"/>
-                    <path d="M 38 92 Q 70 110 102 92" stroke="#2e7a30" stroke-width="4" fill="none" stroke-linecap="round"/>
+                    <ellipse cx="60" cy="116" rx="34" ry="42" fill="#6f9255"/>
+                    <ellipse cx="60" cy="126" rx="20" ry="26" fill="#d6e8bd"/>
+                    <image href="photos/frog.jpg" xlink:href="photos/frog.jpg" x="6" y="-4" width="108" height="110" preserveAspectRatio="xMidYMid slice" mask="url(#headMaskR)"/>
                 </svg>
             </div>
         </div>
@@ -569,7 +677,7 @@
                 <span class="terminal-dot dot-green"></span>
                 <span class="terminal-title">key_people.directory</span>
             </div>
-            <h2 data-kanji="仲間">KEY PEOPLE I'VE MET</h2>
+            <h2>KEY PEOPLE I'VE MET</h2>
             <p style="text-align: center; font-size: 1.1em; color: var(--kin-gold); margin-bottom: 8px;">
                 The people I worked most closely with during my placement year
             </p>
@@ -583,6 +691,10 @@
                 <span><span>⭐</span>My Go-To Colleague</span>
             </div>
             <p class="people-footer">The people who shaped my placement year — thank you all. 🙏</p>
+            <div class="shout-bubble">
+                There are so many other people I'd love to appreciate too! 🙏 Thank you all so much for your support.
+                Honestly, <strong>CSS has the best team in IBM</strong> — everyone is kind, happy, and approachable!
+            </div>
         </div>
 
         <!-- Slide 3: System Overview -->
@@ -593,36 +705,29 @@
                 <span class="terminal-dot dot-green"></span>
                 <span class="terminal-title">dashboard.sys</span>
             </div>
-            <h2 data-kanji="概要">SYSTEM OVERVIEW</h2>
+            <h2>MY STATISTICS</h2>
             <div class="stats-grid">
                 <div class="stat-card">
-                    <div class="stat-number" id="threats-blocked">0</div>
-                    <div class="stat-label">Threats Blocked</div>
-                    <div class="stat-kanji">脅威防御</div>
+                    <div class="stat-number" id="stat-hours">0</div>
+                    <div class="stat-label">Hours I've worked at IBM so far</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number" id="incidents-resolved">0</div>
-                    <div class="stat-label">Incidents Resolved</div>
-                    <div class="stat-kanji">事件解決</div>
+                    <div class="stat-number" id="stat-bad">0</div>
+                    <div class="stat-label">Hours I had a tough time<br>(wrestling over-complicated IBM systems)</div>
                 </div>
                 <div class="stat-card">
-                    <div class="stat-number" id="uptime">0%</div>
-                    <div class="stat-label">System Uptime</div>
-                    <div class="stat-kanji">稼働時間</div>
+                    <div class="stat-number" id="stat-enjoy">0%</div>
+                    <div class="stat-label">Enjoyed my time at IBM</div>
                 </div>
             </div>
-            <h3 style="margin-top: 40px;">Annual Performance | 年間実績</h3>
+            <h3 style="margin-top: 40px;">Would I recommend this placement to you? 🚀</h3>
             <div class="progress-container">
                 <div class="progress-bar" id="annual-progress" style="width: 0%">0%</div>
             </div>
-            <div class="haiku-box" style="margin-top: 30px;">
-                <div class="haiku-text">
-                    Numbers tell the tale<br>
-                    Each threat blocked, a victory<br>
-                    Digital fortress strong
-                </div>
-                <div class="haiku-author">- Performance Reflection</div>
-            </div>
+            <h3 style="margin-top: 34px; text-align: center;">My IBM Journey 🛤️</h3>
+            <div class="journey-track" id="journey-track"></div>
+            <p class="journey-hint" id="journey-hint">👆 Click a milestone to relive the moments 📸</p>
+            <div class="journey-gallery" id="journey-gallery"></div>
         </div>
 
         <!-- Slide 4: Monthly Navigator -->
@@ -927,6 +1032,7 @@
         // Slide Navigation
         let currentSlide = 1;
         const totalSlides = 10;
+        let shoutShown = false; // slide-2 avatar shout-out: shown on first Next press
 
         function showSlide(n) {
             const slides = document.querySelectorAll('.slide');
@@ -936,13 +1042,31 @@
             else currentSlide = n;
             document.getElementById(`slide-${currentSlide}`).classList.add('active');
             document.getElementById('current-slide').textContent = currentSlide;
-            if (currentSlide === 3) animateStats();
+            if (currentSlide === 3) { animateStats(); resetJourney(); }
             triggerAvatarWave();
             const frogs = document.getElementById('frogs');
             if (frogs) frogs.style.display = (currentSlide === 1) ? 'block' : 'none';
+            const disco = document.getElementById('disco');
+            if (disco) disco.style.display = (currentSlide === 1) ? 'block' : 'none';
+            // Reset the slide-2 shout-out each time we arrive on slide 2
+            if (currentSlide === 2) {
+                shoutShown = false;
+                const sb = document.querySelector('#slide-2 .shout-bubble');
+                if (sb) sb.classList.remove('show');
+            }
         }
 
-        function nextSlide() { showSlide(currentSlide + 1); }
+        function nextSlide() {
+            // On slide 2, the first Next press reveals the avatar's shout-out;
+            // press Next again to continue to the next slide.
+            if (currentSlide === 2 && !shoutShown) {
+                shoutShown = true;
+                const sb = document.querySelector('#slide-2 .shout-bubble');
+                if (sb) sb.classList.add('show');
+                return;
+            }
+            showSlide(currentSlide + 1);
+        }
         function prevSlide() { showSlide(currentSlide - 1); }
         function goToSlide(n) { showSlide(n); }
 
@@ -963,13 +1087,13 @@
 
         // Animate Statistics
         function animateStats() {
-            animateNumber('threats-blocked', 0, 1247, 2000);
-            animateNumber('incidents-resolved', 0, 89, 2000);
-            animateNumber('uptime', 0, 99.9, 2000, '%');
+            animateNumber('stat-hours', 0, 2176, 4200);
+            animateNumber('stat-bad', 0, 3, 3000);
+            animateNumber('stat-enjoy', 0, 100, 4200, '%');
             setTimeout(() => {
                 const progressBar = document.getElementById('annual-progress');
-                progressBar.style.width = '92%';
-                progressBar.textContent = '92%';
+                progressBar.style.width = '100%';
+                progressBar.textContent = '100% — Absolutely!';
             }, 500);
         }
 
@@ -984,7 +1108,7 @@
                     current = end;
                     clearInterval(timer);
                 }
-                element.textContent = Math.floor(current * 10) / 10 + suffix;
+                element.textContent = Math.round(current).toLocaleString('en-US') + suffix;
             }, 16);
         }
 
@@ -1217,7 +1341,11 @@
             { name: 'Mark Hughes', role: 'Global Partner', photo: 'markh',
               note: "Shared many inspirational stories, introduced me to concepts like Ikigai, and always took the time to listen and support me." },
             { name: 'Elaine Hanley', role: 'CSS People Partner', photo: 'elaine',
-              note: "Taught me how to communicate effectively and connect with people. Gave me opportunities, trusted me, and always encouraged me to grow." }
+              note: "Taught me how to communicate effectively and connect with people. Gave me opportunities, trusted me, and always encouraged me to grow." },
+            { name: 'Toby', role: 'Former CSS Intern', photo: 'toby',
+              note: "He handed this role over to me and supported me all the way through. Such a kind person — I feel very lucky to have had him as my handover contact." },
+            { name: 'Maxine', role: 'Finance', photo: 'maxine',
+              note: "Helped me learn IBM's core platforms, iPPF and ISC, so I could carry out finance tasks. Chasing people could be a nightmare, but she was always supportive, honest, and made me laugh — especially when her hair appeared pink on camera!" }
         ];
 
         function getInitials(name) {
@@ -1262,12 +1390,163 @@
                 </div>`).join('');
         }
 
+        // ============================================
+        // MY IBM JOURNEY (slide 3) — clickable milestones reveal photo galleries
+        // To add photos to a stage: drop the file in photos/ and add an entry
+        // { f: 'filename-without-extension', c: 'Caption' } to that stage's photos[].
+        // ============================================
+        const STAGES = [
+            { icon: '🌱', title: 'Arrived', blurb: 'Day one as a nervous placement student',
+              photos: [ { f: '1', c: '' }, { f: '12', c: '' }, { f: '13', c: '' }, { f: '14', c: '' }, { f: '15', c: '' },
+                        { f: '16', c: '' }, { f: '17', c: '' }, { f: '18', c: '' }, { f: '19', c: '' }, { f: '111', c: '' } ] },
+            { icon: '🧭', title: 'Learned the ropes', blurb: 'iPPF, ISC, governance & a LOT of acronyms',
+              photos: [ { f: '2' }, { f: '22', vid: 'mp4' }, { f: '23' }, { f: '24' }, { f: '25' },
+                        { f: '26' }, { f: '27', vid: 'mov' }, { f: '28' } ] },
+            { icon: '🤝', title: 'Found my people', blurb: 'Confidence with senior stakeholders & events',
+              photos: [ { f: 'team', c: 'CSS Growthday' }, { f: '3' }, { f: '31' }, { f: '32' }, { f: '33' },
+                        { f: '34' }, { f: '35' }, { f: '36' }, { f: '37' }, { f: '38' }, { f: '39' },
+                        { f: '311' }, { f: '312' }, { f: '313' }, { f: '314' } ] },
+            { icon: '🚀', title: 'Thriving', blurb: 'Trusted, growing, and loving it',
+              photos: [ { f: 'awards', c: 'National Cyber Award Party' }, { f: 'skyline', c: 'IBM UK Service Line Leads Meeting' },
+                        { f: '40' }, { f: '41' }, { f: '42' }, { f: '43' }, { f: '44' }, { f: '45' }, { f: '46' }, { f: '47' },
+                        { f: '48' }, { f: '49' }, { f: '401' }, { f: '402' }, { f: '403' }, { f: '404' }, { f: '405' } ] }
+        ];
+        let currentStage = -1;
+        let cfItems = [];
+        let photoIndex = 0;
+        let cfTimer = null;
+
+        function renderJourney() {
+            const track = document.getElementById('journey-track');
+            if (!track) return;
+            track.innerHTML = STAGES.map((s, i) => `
+                <div class="journey-step" onclick="showStage(${i})">
+                    <div class="journey-node${i === STAGES.length - 1 ? ' gold' : ''}">${s.icon}</div>
+                    <h4>${s.title}</h4>
+                    <p>${s.blurb}</p>
+                </div>`).join('');
+        }
+
+        function showStage(i) {
+            currentStage = i;
+            document.querySelectorAll('#journey-track .journey-step')
+                .forEach((el, idx) => el.classList.toggle('active', idx === i));
+            const hint = document.getElementById('journey-hint');
+            if (hint) hint.style.display = 'none';
+            const s = STAGES[i];
+            const multi = s.photos.length > 1;
+            const gallery = document.getElementById('journey-gallery');
+            gallery.innerHTML = `
+                <div class="jg-title">${s.icon} ${s.title}</div>
+                <div class="coverflow" id="coverflow" onmouseenter="stopAuto()" onmouseleave="startAuto()">
+                    <div class="cf-stage" id="cf-stage">
+                        ${s.photos.map(p => {
+                            const cap = (p.c || '').replace(/"/g, '&quot;');
+                            const media = p.vid
+                                ? `<video src="photos/${p.f}.${p.vid}" muted loop autoplay playsinline onerror="removeCfItem(this)"></video>`
+                                : `<img src="photos/${p.f}.jpg" alt="${cap}" onerror="if(this.dataset.try){removeCfItem(this)}else{this.dataset.try=1;this.src='photos/${p.f}.jpeg'}">`;
+                            return `<div class="cf-item" data-cap="${cap}" onclick="goPhotoEl(this)">${media}</div>`;
+                        }).join('')}
+                    </div>
+                    ${multi ? '<button class="carousel-btn carousel-prev" onclick="rotatePhoto(-1)" aria-label="Previous">◀</button>' : ''}
+                    ${multi ? '<button class="carousel-btn carousel-next" onclick="rotatePhoto(1)" aria-label="Next">▶</button>' : ''}
+                    <div class="carousel-empty" id="carousel-empty" style="display:none">📸 More memories coming soon!</div>
+                </div>
+                <div class="carousel-cap" id="carousel-cap"></div>
+                <div class="carousel-counter" id="carousel-counter"></div>`;
+            cfItems = [...document.querySelectorAll('#cf-stage .cf-item')];
+            photoIndex = 0;
+            layoutCoverflow();
+        }
+
+        function layoutCoverflow() {
+            const n = cfItems.length;
+            const empty = document.getElementById('carousel-empty');
+            if (!n) { if (empty) empty.style.display = 'flex'; updateCarouselMeta(); return; }
+            if (empty) empty.style.display = 'none';
+            if (photoIndex >= n) photoIndex = n - 1;
+            cfItems.forEach((el, idx) => {
+                let offset = idx - photoIndex;
+                if (offset > n / 2) offset -= n;          // wrap to the shortest path
+                if (offset < -n / 2) offset += n;
+                const abs = Math.abs(offset);
+                const sign = Math.sign(offset);
+                if (abs > 3) {
+                    el.style.opacity = '0';
+                    el.style.pointerEvents = 'none';
+                    el.style.transform = `translateX(${sign * 460}px) translateZ(-760px) rotateY(${-sign * 55}deg)`;
+                    el.classList.remove('cf-center');
+                    return;
+                }
+                el.style.opacity = '1';
+                el.style.pointerEvents = 'auto';
+                const tx = offset * 215;
+                const tz = -abs * 190;
+                const ry = -sign * Math.min(abs, 2) * 40;
+                const scale = abs === 0 ? 1.3 : 0.66;
+                el.style.transform = `translateX(${tx}px) translateZ(${tz}px) rotateY(${ry}deg) scale(${scale})`;
+                el.style.zIndex = String(100 - abs);
+                el.style.filter = abs === 0 ? 'none' : 'brightness(0.55)';
+                el.classList.toggle('cf-center', abs === 0);
+            });
+            updateCarouselMeta();
+        }
+
+        function updateCarouselMeta() {
+            const n = cfItems.length;
+            const cap = document.getElementById('carousel-cap');
+            if (cap) cap.textContent = n ? (cfItems[photoIndex].dataset.cap || '') : '';
+            const counter = document.getElementById('carousel-counter');
+            if (counter) counter.textContent = n > 1 ? (photoIndex + 1) + ' / ' + n : '';
+        }
+
+        // Drop any photo/video that fails to load so no blank frames remain
+        function removeCfItem(mediaEl) {
+            const item = mediaEl.closest('.cf-item');
+            const idx = cfItems.indexOf(item);
+            if (idx > -1) cfItems.splice(idx, 1);
+            if (item) item.remove();
+            if (photoIndex >= cfItems.length) photoIndex = Math.max(0, cfItems.length - 1);
+            layoutCoverflow();
+        }
+
+        function rotatePhoto(dir) {
+            const n = cfItems.length;
+            if (n < 2) return;
+            photoIndex = (photoIndex + dir + n) % n;
+            layoutCoverflow();
+        }
+
+        function goPhotoEl(el) {
+            const idx = cfItems.indexOf(el);
+            if (idx > -1) { photoIndex = idx; layoutCoverflow(); }
+        }
+
+        function startAuto() {
+            // Auto-rotate disabled — navigation is manual (arrows or click)
+        }
+        function stopAuto() {
+            if (cfTimer) { clearInterval(cfTimer); cfTimer = null; }
+        }
+
+        function resetJourney() {
+            stopAuto();
+            const hint = document.getElementById('journey-hint');
+            if (hint) hint.style.display = '';
+            const gallery = document.getElementById('journey-gallery');
+            if (gallery) gallery.innerHTML = '';
+            document.querySelectorAll('#journey-track .journey-step').forEach(el => el.classList.remove('active'));
+            currentStage = -1;
+        }
+
         // Add avatars to all slides when page loads
         document.addEventListener('DOMContentLoaded', function() {
-            for (let i = 1; i <= 10; i++) {
+            // Avatar mascot only on slides 1 and 2
+            for (let i = 1; i <= 2; i++) {
                 addAvatarToSlide(i);
             }
             renderPeople();
+            renderJourney();
 
             // Initialize fireworks for slide 1
             initializeFireworks();
@@ -1512,6 +1791,37 @@
             }
             setTimeout(launchShapeCenterpiece, 1400);
             setInterval(launchShapeCenterpiece, 4500);
+
+            // --- Portrait fireworks: team faces bloom one at a time, 10s apart ---
+            const facePeople = ['georgie', 'mark', 'stu', 'john', 'katie', 'michelle', 'markh', 'toby', 'lauren', 'maxine'];
+            let faceIdx = 0;
+
+            // Used as a firework "bloom maker": bursts sparks, then a face appears
+            function createFaceBloom(x, y, color) {
+                // A big, layered burst behind the face — louder than the regular fireworks
+                const pick = () => colors[Math.floor(Math.random() * colors.length)];
+                createFlash(x, y, '#ffffff');
+                createBurstExplosion(x, y, color);
+                createStarExplosion(x, y, pick());
+                setTimeout(() => createBurstExplosion(x, y, pick()), 160);
+                setTimeout(() => createStarExplosion(x, y, pick()), 320);
+                const key = facePeople[faceIdx % facePeople.length];
+                faceIdx++;
+                const wrap = document.createElement('div');
+                wrap.className = 'face-firework';
+                wrap.style.left = x + 'px';
+                wrap.style.top = y + 'px';
+                wrap.style.setProperty('--glow', color);
+                wrap.innerHTML = `<img src="photos/${key}.jpg" alt="">`;
+                container.appendChild(wrap);
+                setTimeout(() => wrap.remove(), 2600);
+            }
+
+            function launchFaceFirework() {
+                createFirework(25 + Math.random() * 50, createFaceBloom);
+            }
+            setTimeout(launchFaceFirework, 2000);   // first face after 2s
+            setInterval(launchFaceFirework, 3000);  // then one every 3s
         }
 
         // Confetti Animation System
