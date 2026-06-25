@@ -70,6 +70,20 @@
             box-shadow: 0 0 28px rgba(0, 255, 65, 0.6); transform: translateY(-2px); }
         .cta-btn span { display: inline-block; transition: transform 0.3s; }
         .cta-btn:hover span { transform: translateX(5px); }
+        /* ===== Dancing frogs (slide 1, side gutters, behind the slide) ===== */
+        #frogs { position: fixed; inset: 0; z-index: 2; pointer-events: none; }
+        .dancing-frog { position: absolute; bottom: 14%; width: clamp(80px, 9vw, 130px); }
+        .dancing-frog.left { left: 12px; }
+        .dancing-frog.right { right: 12px; transform: scaleX(-1); }
+        .dancing-frog svg { width: 100%; height: auto; filter: drop-shadow(0 0 8px rgba(0, 255, 65, 0.45)); }
+        .frog-inner { transform-origin: bottom center; animation: frogDance 1.1s ease-in-out infinite; }
+        .dancing-frog.right .frog-inner { animation-delay: 0.25s; }
+        @keyframes frogDance {
+            0%, 100% { transform: translateY(0) rotate(-5deg); }
+            25% { transform: translateY(-18px) rotate(0deg); }
+            50% { transform: translateY(0) rotate(5deg); }
+            75% { transform: translateY(-18px) rotate(0deg); }
+        }
         .culture-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; margin-top: 30px; }
         .culture-card { background: linear-gradient(135deg, #1a1f3a, #252b4a); border: 2px solid var(--kin-gold);
             border-radius: 10px; padding: 25px; text-align: center; transition: all 0.3s; }
@@ -367,6 +381,80 @@
 <body>
     <canvas id="matrix-canvas"></canvas>
     <div class="sakura-container" id="sakura-container"></div>
+    <!-- Dancing frogs on the first page (peek out from the sides, behind the slide) -->
+    <div id="frogs">
+        <div class="dancing-frog left">
+            <div class="frog-inner">
+                <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+                    <!-- Feet -->
+                    <ellipse cx="40" cy="130" rx="17" ry="9" fill="#2e9e3f"/>
+                    <ellipse cx="80" cy="130" rx="17" ry="9" fill="#2e9e3f"/>
+                    <!-- Waving arms (behind body) -->
+                    <g>
+                        <path d="M 28 86 Q 13 76 9 58" stroke="#3bb54f" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <circle cx="9" cy="57" r="7" fill="#43c75a"/>
+                        <animateTransform attributeName="transform" type="rotate" values="0 28 86;-22 28 86;0 28 86" dur="0.9s" repeatCount="indefinite"/>
+                    </g>
+                    <g>
+                        <path d="M 92 86 Q 107 76 111 58" stroke="#3bb54f" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <circle cx="111" cy="57" r="7" fill="#43c75a"/>
+                        <animateTransform attributeName="transform" type="rotate" values="0 92 86;22 92 86;0 92 86" dur="0.9s" repeatCount="indefinite"/>
+                    </g>
+                    <!-- Body -->
+                    <ellipse cx="60" cy="90" rx="42" ry="40" fill="#43c75a"/>
+                    <ellipse cx="60" cy="100" rx="26" ry="25" fill="#cdf6d2"/>
+                    <!-- Eyes -->
+                    <circle cx="38" cy="48" r="20" fill="#43c75a"/>
+                    <circle cx="82" cy="48" r="20" fill="#43c75a"/>
+                    <circle cx="38" cy="44" r="13" fill="#ffffff"/>
+                    <circle cx="82" cy="44" r="13" fill="#ffffff"/>
+                    <circle cx="41" cy="46" r="6.5" fill="#16161d"/>
+                    <circle cx="79" cy="46" r="6.5" fill="#16161d"/>
+                    <circle cx="43" cy="43" r="2.2" fill="#ffffff"/>
+                    <circle cx="81" cy="43" r="2.2" fill="#ffffff"/>
+                    <!-- Nostrils, cheeks, smile -->
+                    <circle cx="54" cy="72" r="2" fill="#1f7a2e"/>
+                    <circle cx="66" cy="72" r="2" fill="#1f7a2e"/>
+                    <circle cx="31" cy="94" r="6" fill="#ff8fb0" opacity="0.55"/>
+                    <circle cx="89" cy="94" r="6" fill="#ff8fb0" opacity="0.55"/>
+                    <path d="M 40 94 Q 60 114 80 94" stroke="#1f7a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+        <div class="dancing-frog right">
+            <div class="frog-inner">
+                <svg viewBox="0 0 120 150" xmlns="http://www.w3.org/2000/svg">
+                    <ellipse cx="40" cy="130" rx="17" ry="9" fill="#2e9e3f"/>
+                    <ellipse cx="80" cy="130" rx="17" ry="9" fill="#2e9e3f"/>
+                    <g>
+                        <path d="M 28 86 Q 13 76 9 58" stroke="#3bb54f" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <circle cx="9" cy="57" r="7" fill="#43c75a"/>
+                        <animateTransform attributeName="transform" type="rotate" values="0 28 86;-22 28 86;0 28 86" dur="0.9s" repeatCount="indefinite"/>
+                    </g>
+                    <g>
+                        <path d="M 92 86 Q 107 76 111 58" stroke="#3bb54f" stroke-width="9" fill="none" stroke-linecap="round"/>
+                        <circle cx="111" cy="57" r="7" fill="#43c75a"/>
+                        <animateTransform attributeName="transform" type="rotate" values="0 92 86;22 92 86;0 92 86" dur="0.9s" repeatCount="indefinite"/>
+                    </g>
+                    <ellipse cx="60" cy="90" rx="42" ry="40" fill="#43c75a"/>
+                    <ellipse cx="60" cy="100" rx="26" ry="25" fill="#cdf6d2"/>
+                    <circle cx="38" cy="48" r="20" fill="#43c75a"/>
+                    <circle cx="82" cy="48" r="20" fill="#43c75a"/>
+                    <circle cx="38" cy="44" r="13" fill="#ffffff"/>
+                    <circle cx="82" cy="44" r="13" fill="#ffffff"/>
+                    <circle cx="41" cy="46" r="6.5" fill="#16161d"/>
+                    <circle cx="79" cy="46" r="6.5" fill="#16161d"/>
+                    <circle cx="43" cy="43" r="2.2" fill="#ffffff"/>
+                    <circle cx="81" cy="43" r="2.2" fill="#ffffff"/>
+                    <circle cx="54" cy="72" r="2" fill="#1f7a2e"/>
+                    <circle cx="66" cy="72" r="2" fill="#1f7a2e"/>
+                    <circle cx="31" cy="94" r="6" fill="#ff8fb0" opacity="0.55"/>
+                    <circle cx="89" cy="94" r="6" fill="#ff8fb0" opacity="0.55"/>
+                    <path d="M 40 94 Q 60 114 80 94" stroke="#1f7a2e" stroke-width="4" fill="none" stroke-linecap="round"/>
+                </svg>
+            </div>
+        </div>
+    </div>
     <div class="presentation-container">
         <!-- Slide 1: Digital Samurai Title -->
         <div class="slide active title-slide" id="slide-1">
@@ -832,6 +920,8 @@
             document.getElementById('current-slide').textContent = currentSlide;
             if (currentSlide === 3) animateStats();
             triggerAvatarWave();
+            const frogs = document.getElementById('frogs');
+            if (frogs) frogs.style.display = (currentSlide === 1) ? 'block' : 'none';
         }
 
         function nextSlide() { showSlide(currentSlide + 1); }
