@@ -293,6 +293,171 @@
         .achievement-card { background: linear-gradient(135deg, #1a1f3a, #252b4a); border: 2px solid var(--cyber-green);
             border-radius: 8px; padding: 20px; display: flex; align-items: center; gap: 15px; transition: all 0.3s; }
         .achievement-card:hover { transform: translateX(10px); box-shadow: 0 0 20px rgba(0, 255, 65, 0.5); border-color: var(--kin-gold); }
+        /* Tappable achievement cards (slide 4) — open a photo gallery */
+        .achievement-card.tappable { cursor: pointer; position: relative; min-height: 92px; }
+        .achievement-card.tappable .ach-cam { position: absolute; top: 9px; right: 12px; font-size: 0.95em;
+            opacity: 0.5; transition: opacity 0.3s, transform 0.3s; }
+        .achievement-card.tappable:hover .ach-cam { opacity: 1; transform: scale(1.18) rotate(-6deg); }
+        .ach-hint { text-align: center; margin-top: 24px; color: var(--cyber-blue); font-size: 0.95em;
+            animation: hintPulse 2s ease-in-out infinite; }
+        /* ===== Key Achievements (slide 4) — lively entrance, idle float, glow ===== */
+        /* Idle float so the cards breathe */
+        #slide-4 .achievement-card { animation: achFloat 5.5s ease-in-out infinite; will-change: transform; }
+        #slide-4 .achievement-card:nth-child(2n) { animation-duration: 6.4s; }
+        /* Staggered "unlock" entrance — replayed each time the slide opens */
+        #slide-4.ach-reveal .achievement-card { animation: achPop 0.6s cubic-bezier(0.2, 0.85, 0.3, 1.3) both; }
+        #slide-4.ach-reveal .achievement-card:nth-child(1) { animation-delay: 0.05s; }
+        #slide-4.ach-reveal .achievement-card:nth-child(2) { animation-delay: 0.16s; }
+        #slide-4.ach-reveal .achievement-card:nth-child(3) { animation-delay: 0.27s; }
+        #slide-4.ach-reveal .achievement-card:nth-child(4) { animation-delay: 0.38s; }
+        #slide-4.ach-reveal .achievement-card:nth-child(5) { animation-delay: 0.49s; }
+        #slide-4.ach-reveal .achievement-card:nth-child(6) { animation-delay: 0.60s; }
+        #slide-4.ach-reveal .achievement-card:nth-child(7) { animation-delay: 0.71s; }
+        /* Hover freezes the float and lights the card up */
+        #slide-4 .achievement-card:hover { animation-play-state: paused;
+            box-shadow: 0 0 30px rgba(0, 255, 65, 0.7) !important; border-color: var(--kin-gold) !important;
+            filter: brightness(1.1); }
+        #slide-4 .achievement-icon { display: inline-block; animation: achIconBob 2.8s ease-in-out infinite; }
+        #slide-4 .achievement-card:nth-child(2n) .achievement-icon { animation-delay: 0.4s; }
+        @keyframes achFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-7px); } }
+        @keyframes achPop { 0% { opacity: 0; transform: translateY(30px) scale(0.9); }
+            60% { opacity: 1; transform: translateY(-5px) scale(1.03); }
+            100% { opacity: 1; transform: translateY(0) scale(1); } }
+        @keyframes achIconBob { 0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-3px) rotate(-9deg); } 75% { transform: translateY(-3px) rotate(9deg); } }
+        /* ===== Cyber "decrypt" click effect ===== */
+        /* Glitch / RGB-split the card on click — stronger, with skew */
+        .achievement-card.glitching { animation: cardGlitch 0.26s steps(2, end) infinite !important; z-index: 40; }
+        @keyframes cardGlitch {
+            0%   { transform: translate(0, 0) skewX(0deg); filter: none; }
+            15%  { transform: translate(-5px, 2px) skewX(-4deg);  filter: drop-shadow(3px 0 #00d4ff) drop-shadow(-3px 0 #c9171e) brightness(1.3); }
+            30%  { transform: translate(5px, -3px) skewX(4deg);   filter: drop-shadow(-4px 0 #00d4ff) drop-shadow(4px 0 #c9171e); }
+            45%  { transform: translate(-4px, 1px) skewX(2deg);   filter: hue-rotate(-50deg) brightness(1.45); }
+            60%  { transform: translate(4px, 2px) skewX(-2deg);   filter: drop-shadow(3px 0 #00ff41) drop-shadow(-3px 0 #00d4ff); }
+            75%  { transform: translate(-2px, -1px) skewX(1deg);  filter: invert(0.12) brightness(1.2); }
+            100% { transform: translate(0, 0) skewX(0deg); filter: none; }
+        }
+        /* Expanding EMP shockwave rings — larger, render above the overlay */
+        .cyber-ring { position: absolute; width: 12px; height: 12px; border-radius: 50%; z-index: 45;
+            border: 3px solid var(--cyber-green); transform: translate(-50%, -50%); pointer-events: none;
+            box-shadow: 0 0 24px rgba(0, 255, 65, 0.9), inset 0 0 16px rgba(0, 255, 65, 0.6);
+            animation: cyberRing 0.9s cubic-bezier(0.15, 0.7, 0.25, 1) forwards; }
+        .cyber-ring.blue { border-color: var(--cyber-blue);
+            box-shadow: 0 0 24px rgba(0, 212, 255, 0.9), inset 0 0 16px rgba(0, 212, 255, 0.6); }
+        @keyframes cyberRing { 0% { width: 12px; height: 12px; opacity: 1; border-width: 4px; }
+            100% { width: 540px; height: 540px; opacity: 0; border-width: 1px; } }
+        /* Decrypt overlay that drops over the card */
+        .cyber-decrypt { position: absolute; inset: 0; border-radius: 8px; z-index: 42; overflow: hidden;
+            display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 7px;
+            background: rgba(3, 9, 6, 0.95); font-family: 'Courier New', monospace; color: var(--cyber-green);
+            border: 1px solid rgba(0, 255, 65, 0.5); box-shadow: inset 0 0 34px rgba(0, 255, 65, 0.25);
+            animation: cyberFadeIn 0.1s ease both; }
+        .cyber-decrypt.flash { animation: cyberFlash 0.32s ease both; }
+        .cyber-decrypt .cd-scramble { font-size: 0.72em; letter-spacing: 2px; opacity: 0.5; white-space: nowrap;
+            max-width: 94%; overflow: hidden; }
+        .cyber-decrypt .cd-scramble.dim { opacity: 0.26; }
+        .cyber-decrypt .cd-label { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 3px;
+            font-size: 1.05em; text-shadow: 0 0 12px var(--cyber-green); animation: cdFlicker 0.16s steps(2) infinite; }
+        .cyber-decrypt .cd-label.granted { color: #d6ffe4; font-size: 1.5em;
+            animation: grantPop 0.5s cubic-bezier(0.2, 0.9, 0.3, 1.55) both, grantGlow 1.1s ease-in-out 0.5s infinite; }
+        .cyber-decrypt .cd-scramble.ok { color: #6effa0; opacity: 0.55; }
+        .cyber-decrypt .cd-sub { font-family: 'Orbitron', sans-serif; font-size: 0.72em; letter-spacing: 2px;
+            color: var(--cyber-blue); opacity: 0; transition: opacity 0.4s ease; }
+        .cyber-decrypt .cd-sub.show { opacity: 0.92; animation: subPulse 1.1s ease-in-out infinite; }
+        .cyber-decrypt .cd-pct { font-family: 'Orbitron', sans-serif; font-size: 0.8em; color: var(--cyber-blue); letter-spacing: 1px; }
+        .cyber-decrypt .cd-bar { width: 70%; height: 5px; border-radius: 3px; background: rgba(0, 255, 65, 0.15); overflow: hidden; }
+        .cyber-decrypt .cd-bar i { display: block; height: 100%; width: 0;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            box-shadow: 0 0 12px var(--cyber-green); animation: cdFill 1.1s ease-out forwards; }
+        .cyber-decrypt::after { content: ''; position: absolute; left: 0; right: 0; height: 50%; top: -50%;
+            background: linear-gradient(transparent, rgba(0, 255, 65, 0.22), transparent);
+            animation: cdScan 0.6s linear 2; }
+        @keyframes cyberFadeIn { from { opacity: 0; } to { opacity: 1; } }
+        @keyframes cyberFlash { 0% { background: rgba(182, 255, 206, 0.92); } 100% { background: rgba(3, 9, 6, 0.95); } }
+        @keyframes cdFill { to { width: 100%; } }
+        @keyframes cdScan { from { top: -50%; } to { top: 110%; } }
+        @keyframes cdFlicker { 0%, 100% { opacity: 1; } 50% { opacity: 0.68; } }
+        @keyframes grantPop { 0% { opacity: 0; transform: scale(0.4); letter-spacing: 14px; }
+            55% { opacity: 1; transform: scale(1.22); } 100% { transform: scale(1); letter-spacing: 3px; } }
+        @keyframes grantGlow { 0%, 100% { text-shadow: 0 0 18px #00ff41, 0 0 34px #00ff41; }
+            50% { text-shadow: 0 0 30px #00ff41, 0 0 62px #00ff41, 0 0 90px #2bff95; } }
+        @keyframes subPulse { 0%, 100% { opacity: 0.92; } 50% { opacity: 0.55; } }
+        /* ===== Cyber Security Agent (slide 4) — a mascot that decrypts your access ===== */
+        .cyber-agent-stage { position: relative; margin-top: 24px; padding: 24px 28px; border-radius: 18px;
+            display: flex; align-items: center; justify-content: center; gap: 36px; flex-wrap: wrap; cursor: pointer;
+            background: linear-gradient(135deg, rgba(0,255,65,0.05), rgba(25,229,255,0.05));
+            border: 1px solid rgba(120,230,255,0.22); box-shadow: inset 0 0 34px rgba(0,255,65,0.06);
+            transition: box-shadow 0.3s; }
+        .cyber-agent-stage:hover { box-shadow: inset 0 0 34px rgba(0,255,65,0.06), 0 0 28px rgba(25,229,255,0.3); }
+        /* The character */
+        .agent { width: clamp(150px, 18vw, 200px); height: auto; flex: 0 0 auto;
+            filter: drop-shadow(0 6px 14px rgba(0,0,0,0.4)); animation: agentFloat 3.6s ease-in-out infinite; }
+        .agent.nod { animation: agentNod 0.7s ease; }
+        @keyframes agentFloat { 0%,100% { transform: translateY(0); } 50% { transform: translateY(-10px); } }
+        @keyframes agentNod { 0% { transform: translateY(0) rotate(0); } 30% { transform: translateY(5px) rotate(-3deg); }
+            60% { transform: translateY(-7px) rotate(2deg); } 100% { transform: translateY(0) rotate(0); } }
+        .agent .visor-scan { animation: visorScan 2.2s ease-in-out infinite; }
+        @keyframes visorScan { 0%,100% { transform: translateY(-6px); opacity: 0.45; } 50% { transform: translateY(7px); opacity: 1; } }
+        .agent .eye { transform-box: fill-box; transform-origin: center; animation: agentBlink 4.2s ease-in-out infinite; }
+        @keyframes agentBlink { 0%,93%,100% { transform: scaleY(1); } 96% { transform: scaleY(0.12); } }
+        .agent .ant-light { animation: antBlink 1.4s steps(1) infinite; }
+        @keyframes antBlink { 0%,100% { opacity: 1; } 50% { opacity: 0.25; } }
+        .agent .chest { transform-box: fill-box; transform-origin: center; animation: chestPulse 2.4s ease-in-out infinite; }
+        @keyframes chestPulse { 0%,100% { opacity: 0.7; } 50% { opacity: 1; filter: drop-shadow(0 0 7px #00ff41); } }
+        /* Agent in "working" mode while it decrypts a clicked achievement */
+        .agent.working { filter: drop-shadow(0 6px 14px rgba(0,0,0,0.4)) drop-shadow(0 0 16px rgba(0,255,65,0.7)); }
+        .agent.working .visor-scan { animation-duration: 0.45s; }
+        .agent.working .ant-light { animation-duration: 0.5s; }
+        /* Holographic decrypt console */
+        .decrypt-console { width: clamp(240px, 30vw, 330px); border-radius: 12px; overflow: hidden;
+            background: rgba(4, 10, 22, 0.92); border: 1px solid rgba(0,255,65,0.4);
+            box-shadow: 0 0 22px rgba(0,255,65,0.18), inset 0 0 26px rgba(0,255,65,0.05); font-family: 'Courier New', monospace; }
+        .decrypt-console.flash { animation: dcFlash 0.4s ease; }
+        @keyframes dcFlash { 0% { background: rgba(182,255,206,0.85); } 100% { background: rgba(4,10,22,0.92); } }
+        .dc-head { display: flex; align-items: center; gap: 6px; padding: 8px 12px; background: rgba(0,0,0,0.35);
+            border-bottom: 1px solid rgba(0,255,65,0.25); }
+        .dc-head span { width: 9px; height: 9px; border-radius: 50%; }
+        .dc-head .d-r { background: #ff5f56; } .dc-head .d-y { background: #ffbd2e; } .dc-head .d-g { background: #27c93f; }
+        .dc-head .dc-title { margin-left: 8px; font-size: 0.72em; color: var(--cyber-green); letter-spacing: 1px; }
+        .dc-body { position: relative; height: 116px; padding: 10px 12px; overflow: hidden;
+            -webkit-mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent);
+            mask-image: linear-gradient(transparent, #000 18%, #000 82%, transparent); }
+        .dc-code { color: rgba(0,255,65,0.6); font-size: 0.64em; line-height: 1.55; animation: dcScroll 7s linear infinite; }
+        @keyframes dcScroll { from { transform: translateY(0); } to { transform: translateY(-50%); } }
+        .dc-foot { padding: 9px 12px 12px; border-top: 1px solid rgba(0,255,65,0.18); }
+        .dc-label { position: relative; height: 1.3em; font-family: 'Orbitron', sans-serif; font-weight: 700;
+            letter-spacing: 2px; font-size: 0.78em; margin-bottom: 8px; }
+        .dc-label .l { position: absolute; left: 0; top: 0; opacity: 0; }
+        .dc-label .l-idle { opacity: 0.8; color: var(--cyber-blue); }   /* idle until clicked */
+        .dc-label .l-dec { color: var(--cyber-blue); }
+        .dc-label .l-ok { color: #b6ffce; text-shadow: 0 0 14px #00ff41; }
+        /* The DECRYPTING → ACCESS GRANTED sequence only plays while .run is set (after a click) */
+        .decrypt-console.run .l-idle { animation: lblIdleOut 1.4s ease forwards; }
+        .decrypt-console.run .l-dec  { animation: lblDecRun 1.4s ease forwards; }
+        .decrypt-console.run .l-ok   { animation: lblOkRun 1.4s ease forwards; }
+        @keyframes lblIdleOut { 0% { opacity: 0.8; } 8%,100% { opacity: 0; } }
+        @keyframes lblDecRun { 0%,5% { opacity: 0; } 10%,72% { opacity: 1; } 80%,100% { opacity: 0; } }
+        @keyframes lblOkRun { 0%,78% { opacity: 0; } 86%,100% { opacity: 1; } }
+        .dc-bar { height: 7px; border-radius: 4px; background: rgba(0,255,65,0.14); overflow: hidden; }
+        .dc-bar i { display: block; height: 100%; width: 0; border-radius: 4px;
+            background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue));
+            box-shadow: 0 0 10px var(--cyber-green); }
+        .decrypt-console.run .dc-bar i { animation: dcFillRun 1.4s ease-out forwards; }
+        @keyframes dcFillRun { 0% { width: 0; } 80%,100% { width: 100%; } }
+        /* Speech bubble */
+        .agent-bubble { position: absolute; top: 6px; left: 50%; transform: translateX(-50%) scale(0.6);
+            background: linear-gradient(135deg, #11331f, #1a1f3a); border: 1px solid var(--cyber-green);
+            border-radius: 12px; padding: 8px 16px; color: var(--shiro-white); font-size: 0.84em; z-index: 5;
+            box-shadow: 0 0 18px rgba(0,255,65,0.4); opacity: 0; pointer-events: none; transition: all 0.3s; }
+        .agent-bubble.show { opacity: 1; transform: translateX(-50%) scale(1); }
+        .agent-bubble strong { color: var(--kin-gold); }
+        /* Achievement cards pulse when the agent grants access */
+        .achievement-grid.unlocked .achievement-card { animation: cardUnlock 1.1s ease; }
+        @keyframes cardUnlock { 0%,100% { box-shadow: none; }
+            45% { box-shadow: 0 0 28px rgba(0,255,65,0.75); border-color: var(--kin-gold); } }
+        .agent-hint { text-align: center; margin-top: 12px; color: var(--cyber-blue); font-size: 0.9em;
+            opacity: 0.85; animation: hintPulse 2s ease-in-out infinite; }
+        @media (max-width: 768px) { .cyber-agent-stage { flex-direction: column; gap: 20px; } }
         .achievement-icon { font-size: 2.5em; min-width: 60px; text-align: center; }
         .achievement-text h4 { color: var(--cyber-blue); margin-bottom: 5px; }
         .achievement-text p { font-size: 0.9em; color: var(--cyber-green); }
@@ -855,86 +1020,8 @@
             <div class="journey-gallery" id="journey-gallery"></div>
         </div>
 
-        <!-- Slide 4: Monthly Navigator -->
+        <!-- Slide 4: Key Achievements -->
         <div class="slide" id="slide-4">
-            <div class="terminal-header">
-                <span class="terminal-dot dot-red"></span>
-                <span class="terminal-dot dot-yellow"></span>
-                <span class="terminal-dot dot-green"></span>
-                <span class="terminal-title">monthly_navigator.exe</span>
-            </div>
-            <h2 data-kanji="月">MONTHLY BREAKDOWN</h2>
-            <p style="text-align: center; color: var(--kin-gold); margin-bottom: 20px;">
-                Click any month to view detailed achievements
-            </p>
-            <div class="month-grid">
-                <div class="month-card" onclick="showMonthDetail(1)"><h3>JUL</h3><div class="status">✓ Start</div></div>
-                <div class="month-card" onclick="showMonthDetail(2)"><h3>AUG</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(3)"><h3>SEP</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(4)"><h3>OCT</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(5)"><h3>NOV</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(6)"><h3>DEC</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(7)"><h3>JAN</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(8)"><h3>FEB</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(9)"><h3>MAR</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(10)"><h3>APR</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(11)"><h3>MAY</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(12)"><h3>JUN</h3><div class="status">✓ Secured</div></div>
-                <div class="month-card" onclick="showMonthDetail(13)"><h3>JUL</h3><div class="status">★ Finish</div></div>
-            </div>
-        </div>
-
-        <!-- Slide 5: Timeline -->
-        <div class="slide" id="slide-5">
-            <div class="terminal-header">
-                <span class="terminal-dot dot-red"></span>
-                <span class="terminal-dot dot-yellow"></span>
-                <span class="terminal-dot dot-green"></span>
-                <span class="terminal-title">timeline.log</span>
-            </div>
-            <h2 data-kanji="時系列">SECURITY TIMELINE</h2>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Q1 - Foundation 基礎</h3>
-                        <p>Established security protocols and baseline metrics. Applied Shokunin mindset to build solid foundations.</p>
-                    </div>
-                    <div class="timeline-dot"></div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Q2 - Enhancement 強化</h3>
-                        <p>Implemented advanced threat detection systems. Kaizen approach to continuous improvement.</p>
-                    </div>
-                    <div class="timeline-dot"></div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Q3 - Optimization 最適化</h3>
-                        <p>Streamlined incident response procedures. Wa principles for team harmony.</p>
-                    </div>
-                    <div class="timeline-dot"></div>
-                </div>
-                <div class="timeline-item">
-                    <div class="timeline-content">
-                        <h3>Q4 - Excellence 卓越</h3>
-                        <p>Achieved industry-leading security standards. Ganbatte spirit in overcoming challenges.</p>
-                    </div>
-                    <div class="timeline-dot"></div>
-                </div>
-            </div>
-            <div class="haiku-box">
-                <div class="haiku-text">
-                    Four seasons have passed<br>
-                    Each quarter brings new wisdom<br>
-                    Growth like cherry blooms
-                </div>
-                <div class="haiku-author">- Journey Reflection</div>
-            </div>
-        </div>
-
-        <!-- Slide 6: Key Achievements -->
-        <div class="slide" id="slide-6">
             <div class="terminal-header">
                 <span class="terminal-dot dot-red"></span>
                 <span class="terminal-dot dot-yellow"></span>
@@ -942,54 +1029,137 @@
                 <span class="terminal-title">achievements.dat</span>
             </div>
             <h2 data-kanji="達成">KEY ACHIEVEMENTS</h2>
+            <p style="text-align: center; color: var(--kin-gold); margin-bottom: 18px;">
+                Real wins from my placement year — impact, growth, and a lot of learning 🌱
+            </p>
             <div class="achievement-grid">
-                <div class="achievement-card">
-                    <div class="achievement-icon">🛡️</div>
+                <div class="achievement-card tappable" style="grid-column: 1 / -1; border-color: var(--kin-gold) !important;" onclick="cyberOpen(event, this, 0)">
+                    <span class="ach-cam">🔒</span>
+                    <div class="achievement-icon">🇯🇵</div>
                     <div class="achievement-text">
-                        <h4>Zero-Day Defense</h4>
-                        <p>Successfully mitigated 15 zero-day vulnerabilities</p>
+                        <h4>Honda Client Demo — Delivered in Japanese 🎌</h4>
+                        <p>Led a live client demonstration of <strong>IBM Digital App Sec Champions</strong> to Honda, presented entirely in Japanese.</p>
                     </div>
                 </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">🔒</div>
+                <div class="achievement-card tappable" onclick="cyberOpen(event, this, 1)">
+                    <span class="ach-cam">🔒</span>
+                    <div class="achievement-icon">🤖</div>
                     <div class="achievement-text">
-                        <h4>Encryption Upgrade</h4>
-                        <p>Implemented AES-256 across all systems</p>
+                        <h4>AI-Powered Cadence Calls</h4>
+                        <p>Enhanced weekly cadence calls with AI summarisation to capture discussion points and surface pipeline-improvement actions.</p>
                     </div>
                 </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">⚡</div>
+                <div class="achievement-card tappable" onclick="cyberOpen(event, this, 2)">
+                    <span class="ach-cam">🔒</span>
+                    <div class="achievement-icon">⚙️</div>
                     <div class="achievement-text">
-                        <h4>Response Time</h4>
-                        <p>Reduced incident response time by 60%</p>
+                        <h4>AI Across the Business</h4>
+                        <p>Strategically integrated AI tools across meetings, finance operations, and communications to work smarter.</p>
                     </div>
                 </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">🎯</div>
+                <div class="achievement-card tappable" onclick="cyberOpen(event, this, 3)">
+                    <span class="ach-cam">🔒</span>
+                    <div class="achievement-icon">💻</div>
                     <div class="achievement-text">
-                        <h4>Compliance</h4>
-                        <p>Achieved ISO 27001 certification</p>
+                        <h4>IBM Enterprise Tools</h4>
+                        <p>Gained hands-on proficiency with core IBM enterprise applications, including <strong>ICA</strong> and <strong>BOB</strong>.</p>
                     </div>
                 </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">🔍</div>
+                <div class="achievement-card tappable" onclick="cyberOpen(event, this, 4)">
+                    <span class="ach-cam">🔒</span>
+                    <div class="achievement-icon">🤝</div>
                     <div class="achievement-text">
-                        <h4>Threat Intelligence</h4>
-                        <p>Integrated AI-powered threat detection</p>
+                        <h4>Network &amp; Insights</h4>
+                        <p>Built an extensive professional network, gathering diverse insights through conversations with colleagues across the organisation.</p>
                     </div>
                 </div>
-                <div class="achievement-card">
-                    <div class="achievement-icon">👥</div>
+                <div class="achievement-card tappable" onclick="cyberOpen(event, this, 5)">
+                    <span class="ach-cam">🔒</span>
+                    <div class="achievement-icon">🔐</div>
                     <div class="achievement-text">
-                        <h4>Team Training</h4>
-                        <p>100% staff security awareness certified</p>
+                        <h4>Cybersecurity Foundations</h4>
+                        <p>Developed strong foundational knowledge across <strong>Identity &amp; Access Management</strong>, <strong>quantum computing security</strong>, and <strong>AI security</strong>.</p>
+                    </div>
+                </div>
+                <div class="achievement-card tappable" onclick="cyberOpen(event, this, 6)">
+                    <span class="ach-cam">🔒</span>
+                    <div class="achievement-icon">✈️</div>
+                    <div class="achievement-text">
+                        <h4>IBM Japan On-Site Visit</h4>
+                        <p>Visited IBM Japan offices on-site to understand regional operations, cultural approaches, and market-specific strategies.</p>
                     </div>
                 </div>
             </div>
+            <p class="ach-hint">👆 Tap any achievement to view the photos behind it 📸</p>
+            <div class="cyber-agent-stage" onclick="agentAccess()" title="Click — I'll decrypt your access">
+                <div class="agent-bubble" id="agent-bubble">🔓 <strong>ACCESS GRANTED</strong> — enjoy the achievements!</div>
+                <svg class="agent" viewBox="0 0 200 210" xmlns="http://www.w3.org/2000/svg">
+                    <defs>
+                        <linearGradient id="agHelm" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#33415f"/><stop offset="100%" stop-color="#1c2740"/>
+                        </linearGradient>
+                        <linearGradient id="agBody" x1="0" y1="0" x2="0" y2="1">
+                            <stop offset="0%" stop-color="#243150"/><stop offset="100%" stop-color="#161d33"/>
+                        </linearGradient>
+                        <linearGradient id="agVisor" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0%" stop-color="#00ff41"/><stop offset="100%" stop-color="#00d4ff"/>
+                        </linearGradient>
+                        <clipPath id="agVisorClip"><rect x="58" y="78" width="84" height="34" rx="17"/></clipPath>
+                    </defs>
+                    <!-- Antenna -->
+                    <line x1="100" y1="34" x2="100" y2="15" stroke="#00ff41" stroke-width="3" stroke-linecap="round"/>
+                    <circle class="ant-light" cx="100" cy="11" r="5" fill="#00ff41"/>
+                    <!-- Neck -->
+                    <rect x="82" y="126" width="36" height="30" fill="#1a2238"/>
+                    <!-- Shoulders / hoodie -->
+                    <path d="M28 210 C30 168 58 150 100 150 C142 150 170 168 172 210 Z" fill="url(#agBody)" stroke="#0e1424" stroke-width="2"/>
+                    <path d="M62 158 C72 178 128 178 138 158 L138 150 L62 150 Z" fill="#1a2238"/>
+                    <!-- Chest emblem -->
+                    <g class="chest">
+                        <polygon points="100,170 112,178 112,192 100,200 88,192 88,178" fill="none" stroke="#00ff41" stroke-width="2.5"/>
+                        <path d="M94 185 l4 4 8 -9" fill="none" stroke="#00ff41" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                    </g>
+                    <!-- Helmet / hood -->
+                    <path d="M44 96 C44 50 70 30 100 30 C130 30 156 50 156 96 L156 120 C156 128 150 134 142 134 L58 134 C50 134 44 128 44 120 Z"
+                          fill="url(#agHelm)" stroke="#0e1424" stroke-width="2"/>
+                    <path d="M48 92 C48 54 72 36 100 36 C128 36 152 54 152 92" fill="none" stroke="#00ff41" stroke-width="2" opacity="0.35"/>
+                    <!-- Ear pods -->
+                    <rect x="38" y="92" width="12" height="28" rx="6" fill="#2a3550" stroke="#00ff41" stroke-width="1.5"/>
+                    <rect x="150" y="92" width="12" height="28" rx="6" fill="#2a3550" stroke="#00ff41" stroke-width="1.5"/>
+                    <!-- Face plate -->
+                    <rect x="54" y="72" width="92" height="46" rx="20" fill="#0a0f1f"/>
+                    <!-- Visor -->
+                    <rect x="58" y="78" width="84" height="34" rx="17" fill="rgba(0,255,65,0.12)" stroke="url(#agVisor)" stroke-width="2"/>
+                    <g clip-path="url(#agVisorClip)">
+                        <rect class="visor-scan" x="58" y="92" width="84" height="6" fill="rgba(0,255,65,0.5)"/>
+                    </g>
+                    <!-- Eyes -->
+                    <rect class="eye" x="76" y="89" width="14" height="12" rx="5" fill="#aef9ff"/>
+                    <rect class="eye" x="110" y="89" width="14" height="12" rx="5" fill="#aef9ff"/>
+                </svg>
+                <div class="decrypt-console">
+                    <div class="dc-head">
+                        <span class="d-r"></span><span class="d-y"></span><span class="d-g"></span>
+                        <span class="dc-title">agent@ibm: ~/decrypt.exe</span>
+                    </div>
+                    <div class="dc-body">
+                        <div class="dc-code">&gt; init secure_session<br>&gt; handshake TLS 1.3 ::OK<br>&gt; load key AES-256 ████<br>&gt; target: key_achievements<br>&gt; 0x4F 0x2A 0x9C 0x11<br>&gt; auth rusty@ibm ✓<br>&gt; 1011 0110 1001 0010<br>&gt; clearance: GRANTED<br>&gt; init secure_session<br>&gt; handshake TLS 1.3 ::OK<br>&gt; load key AES-256 ████<br>&gt; target: key_achievements<br>&gt; 0x4F 0x2A 0x9C 0x11<br>&gt; auth rusty@ibm ✓<br>&gt; 1011 0110 1001 0010<br>&gt; clearance: GRANTED</div>
+                    </div>
+                    <div class="dc-foot">
+                        <div class="dc-label">
+                            <span class="l l-idle">🔒 LOCKED</span>
+                            <span class="l l-dec">DECRYPTING…</span>
+                            <span class="l l-ok">✓ ACCESS GRANTED</span>
+                        </div>
+                        <div class="dc-bar"><i></i></div>
+                    </div>
+                </div>
+            </div>
+            <p class="agent-hint">🤖 Meet my Security Agent — click it to decrypt your access 🔓</p>
         </div>
 
-        <!-- Slide 7: Skills Matrix -->
-        <div class="slide" id="slide-7">
+        <!-- Slide 5: Skills Matrix -->
+        <div class="slide" id="slide-5">
             <div class="terminal-header">
                 <span class="terminal-dot dot-red"></span>
                 <span class="terminal-dot dot-yellow"></span>
@@ -1013,8 +1183,8 @@
             </div>
         </div>
 
-        <!-- Slide 8: Interactive Quiz -->
-        <div class="slide" id="slide-8">
+        <!-- Slide 6: Interactive Quiz -->
+        <div class="slide" id="slide-6">
             <div class="terminal-header">
                 <span class="terminal-dot dot-red"></span>
                 <span class="terminal-dot dot-yellow"></span>
@@ -1039,8 +1209,8 @@
             </div>
         </div>
 
-        <!-- Slide 9: Future Goals -->
-        <div class="slide" id="slide-9">
+        <!-- Slide 7: Future Goals -->
+        <div class="slide" id="slide-7">
             <div class="terminal-header">
                 <span class="terminal-dot dot-red"></span>
                 <span class="terminal-dot dot-yellow"></span>
@@ -1080,8 +1250,8 @@
             </div>
         </div>
 
-        <!-- Slide 10: Thank You -->
-        <div class="slide" id="slide-10">
+        <!-- Slide 8: Thank You -->
+        <div class="slide" id="slide-8">
             <div class="terminal-header">
                 <span class="terminal-dot dot-red"></span>
                 <span class="terminal-dot dot-yellow"></span>
@@ -1107,23 +1277,23 @@
         </div>
     </div>
 
-    <!-- Navigation Controls -->
-    <!-- Monthly detail popup -->
-    <div id="month-modal" class="month-modal" onclick="closeMonthDetail(event)">
+    <!-- Achievement photo gallery (lightbox) -->
+    <div id="ach-modal" class="month-modal" onclick="closeAch(event)">
         <div class="month-modal-card">
-            <button class="month-close" onclick="closeMonthDetail()" aria-label="Close">✕</button>
-            <h2 id="mm-title" class="mm-title"></h2>
-            <div class="mm-photo" id="mm-photo">
-                <img id="mm-img" src="" alt="">
-                <div class="mm-photo-ph" id="mm-ph">📷 Add a photo</div>
-                <button class="mm-nav mm-prev" onclick="monthPhoto(-1)" aria-label="Previous photo">‹</button>
-                <button class="mm-nav mm-next" onclick="monthPhoto(1)" aria-label="Next photo">›</button>
-                <div class="mm-dots" id="mm-dots"></div>
+            <button class="month-close" onclick="closeAch()" aria-label="Close">✕</button>
+            <h2 id="ach-title" class="mm-title"></h2>
+            <div class="mm-photo" id="ach-photo">
+                <img id="ach-img" src="" alt="">
+                <div class="mm-photo-ph" id="ach-ph">📷 Photos coming soon</div>
+                <button class="mm-nav mm-prev" onclick="achPhoto(-1)" aria-label="Previous photo">‹</button>
+                <button class="mm-nav mm-next" onclick="achPhoto(1)" aria-label="Next photo">›</button>
+                <div class="mm-dots" id="ach-dots"></div>
             </div>
-            <p id="mm-desc" class="mm-desc"></p>
+            <p id="ach-cap" class="mm-desc"></p>
         </div>
     </div>
 
+    <!-- Navigation Controls -->
     <div class="nav-controls">
         <button class="nav-btn" onclick="prevSlide()">◀ PREV</button>
         <div class="slide-counter">
@@ -1217,7 +1387,7 @@
 
         // Slide Navigation
         let currentSlide = 1;
-        const totalSlides = 10;
+        const totalSlides = 8;
         let shoutShown = false; // slide-2 avatar shout-out: shown on first Next press
 
         function showSlide(n) {
@@ -1229,6 +1399,7 @@
             document.getElementById(`slide-${currentSlide}`).classList.add('active');
             document.getElementById('current-slide').textContent = currentSlide;
             if (currentSlide === 3) { animateStats(); resetJourney(); }
+            if (currentSlide === 4) { animateAchievements(); }
             triggerAvatarWave();
             const frogs = document.getElementById('frogs');
             if (frogs) frogs.style.display = (currentSlide === 1) ? 'block' : 'none';
@@ -1267,11 +1438,12 @@
         }
 
         document.addEventListener('keydown', (e) => {
-            // While the month popup is open, arrows page through its photos instead of slides
-            const modalOpen = document.getElementById('month-modal').classList.contains('open');
-            if (modalOpen) {
-                if (e.key === 'ArrowRight') monthPhoto(1);
-                if (e.key === 'ArrowLeft') monthPhoto(-1);
+            // While the achievement gallery is open, arrows page its photos
+            const achOpen = document.getElementById('ach-modal').classList.contains('open');
+            if (achOpen) {
+                if (e.key === 'ArrowRight') achPhoto(1);
+                if (e.key === 'ArrowLeft') achPhoto(-1);
+                if (e.key === 'Escape') closeAch();
                 return;
             }
             if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
@@ -1290,6 +1462,53 @@
             }, 500);
         }
 
+        // Key Achievements (slide 4): replay the staggered entrance each visit.
+        function animateAchievements() {
+            const slide = document.getElementById('slide-4');
+            if (!slide) return;
+            slide.classList.remove('ach-reveal');
+            void slide.offsetWidth; // force reflow so the entrance restarts
+            slide.classList.add('ach-reveal');
+            setTimeout(() => slide.classList.remove('ach-reveal'), 1400); // hand back to the idle float
+        }
+
+        // Cyber Agent (slide 4): the decrypt console stays idle (🔒 LOCKED) until a
+        // click. runAgent() plays the DECRYPTING → ACCESS GRANTED sequence — the agent
+        // goes into "working" mode, the console runs, then it nods/flashes on the
+        // "granted" beat (~1120ms, synced with a clicked card's own overlay).
+        let agentT1 = null, agentT2 = null;
+        function runAgent(bubbleStart, bubbleEnd, pulseCards) {
+            const stage = document.querySelector('#slide-4 .cyber-agent-stage');
+            if (!stage) return;
+            const panel = stage.querySelector('.decrypt-console');
+            const agent = stage.querySelector('.agent');
+            const bubble = document.getElementById('agent-bubble');
+            const grid = pulseCards ? document.querySelector('#slide-4 .achievement-grid') : null;
+            clearTimeout(agentT1);
+            clearTimeout(agentT2);
+            // start the decrypt
+            if (panel) { panel.classList.remove('run'); void panel.offsetWidth; panel.classList.add('run'); }
+            if (agent) agent.classList.add('working');
+            if (bubble) { bubble.innerHTML = bubbleStart; bubble.classList.add('show'); }
+            // the "granted" beat
+            agentT1 = setTimeout(() => {
+                if (panel) { panel.classList.remove('flash'); void panel.offsetWidth; panel.classList.add('flash'); setTimeout(() => panel.classList.remove('flash'), 400); }
+                if (agent) { agent.classList.remove('nod'); void agent.offsetWidth; agent.classList.add('nod'); setTimeout(() => agent.classList.remove('nod'), 700); }
+                if (bubble) bubble.innerHTML = bubbleEnd;
+                if (grid) { grid.classList.remove('unlocked'); void grid.offsetWidth; grid.classList.add('unlocked'); setTimeout(() => grid.classList.remove('unlocked'), 1100); }
+            }, 1120);
+            // settle back to idle (🔒 LOCKED)
+            agentT2 = setTimeout(() => {
+                if (panel) panel.classList.remove('run');
+                if (agent) agent.classList.remove('working');
+                if (bubble) bubble.classList.remove('show');
+            }, 2400);
+        }
+        // Clicking the agent itself
+        function agentAccess() { runAgent('🔓 Decrypting…', '🔓 <strong>ACCESS GRANTED</strong> — enjoy the achievements!', true); }
+        // Called from cyberOpen when an achievement card is clicked
+        function agentReact() { runAgent('🔓 Decrypting…', '✓ <strong>ACCESS GRANTED</strong>', false); }
+
         function animateNumber(id, start, end, duration, suffix = '') {
             const element = document.getElementById(id);
             const range = end - start;
@@ -1305,58 +1524,152 @@
             }, 16);
         }
 
-        // Month Detail
-        // Per-month content. Add a photo to photos/ named like "month-1.jpg" and
-        // edit the `desc` text for each month.
-        const MONTHS_DATA = [
-            { name: 'July — Start of placement',
-              photos: ['jul1', 'jul2', 'jul3', 'jul4', 'jul5', 'jul6', 'jul7', 'jul8', 'jul9', 'jul10'],
-              desc: 'Joined IBM, started learning business terminology, explored the office, and settled into life in London.' },
-            { name: 'August',    photos: [], desc: 'Placeholder — August highlights go here.' },
-            { name: 'September', photos: [], desc: 'Placeholder — September highlights go here.' },
-            { name: 'October',   photos: [], desc: 'Placeholder — October highlights go here.' },
-            { name: 'November',  photos: [], desc: 'Placeholder — November highlights go here.' },
-            { name: 'December',  photos: [], desc: 'Placeholder — December highlights go here.' },
-            { name: 'January',   photos: [], desc: 'Placeholder — January highlights go here.' },
-            { name: 'February',  photos: [], desc: 'Placeholder — February highlights go here.' },
-            { name: 'March',     photos: [], desc: 'Placeholder — March highlights go here.' },
-            { name: 'April',     photos: [], desc: 'Placeholder — April highlights go here.' },
-            { name: 'May',       photos: [], desc: 'Placeholder — May highlights go here.' },
-            { name: 'June',      photos: [], desc: 'Placeholder — June highlights go here.' },
-            { name: 'July — End of placement', photos: [], desc: 'Placeholder — final month: wrapping up, reflections, and what’s next.' }
+        // ============================================
+        // KEY ACHIEVEMENTS photo gallery (slide 4)
+        // To add photos: drop image files into the photos/ folder using the
+        // filename bases below (e.g. honda1.jpg). Both .jpg and .jpeg work.
+        // Add/remove entries freely; an optional caption goes in `c`.
+        // Any filename that has no matching file is skipped automatically.
+        // ============================================
+        const ACH_DATA = [
+            { t: '🇯🇵 Honda Client Demo — in Japanese',
+              photos: [ { f: 'honda1' }, { f: 'honda2' }, { f: 'honda3' } ] },
+            { t: '🤖 AI-Powered Cadence Calls',
+              photos: [ { f: 'aicadence1' }, { f: 'aicadence2' } ] },
+            { t: '⚙️ AI Across the Business',
+              photos: [ { f: 'aitools1' }, { f: 'aitools2' } ] },
+            { t: '💻 IBM Enterprise Tools — ICA & BOB',
+              photos: [ { f: 'ibmtools1' }, { f: 'ibmtools2' } ] },
+            { t: '🤝 Network & Insights',
+              photos: [ { f: 'network1' }, { f: 'network2' }, { f: 'network3' } ] },
+            { t: '🔐 Cybersecurity Foundations',
+              photos: [ { f: 'cyber1' }, { f: 'cyber2' } ] },
+            { t: '✈️ IBM Japan On-Site Visit',
+              photos: [ { f: 'japan1' }, { f: 'japan2' }, { f: 'japan3' }, { f: 'japan4' } ] }
         ];
 
-        let mmPhotos = [];
-        let mmIndex = 0;
-        let mmTouchX = null;
+        let achPhotos = [];
+        let achIndex = 0;
+        let achTouchX = null;
 
-        function showMonthDetail(month) {
-            const m = MONTHS_DATA[month - 1];
-            if (!m) return;
-            document.getElementById('mm-title').textContent = m.name;
-            document.getElementById('mm-desc').textContent = m.desc;
-            mmPhotos = m.photos || [];
-            mmIndex = 0;
-            renderMonthPhoto(0);
-            document.getElementById('month-modal').classList.add('open');
+        // Cyber "decrypt" click effect: shockwave ring + glitch + scrambling
+        // decrypt overlay, then the photo gallery opens.
+        const CD_CHARS = 'アイウエオカキクケコサシスセソ0123456789ABCDEF#$%&*<>/\\|=+';
+        function cyberOpen(e, card, i) {
+            if (!card || card.querySelector('.cyber-decrypt')) return; // ignore if already running
+
+            agentReact(); // the Security Agent decrypts it for you, in sync with the card
+
+            const rect = card.getBoundingClientRect();
+            const cx = (e && e.clientX ? e.clientX : rect.left + rect.width / 2) - rect.left;
+            const cy = (e && e.clientY ? e.clientY : rect.top + rect.height / 2) - rect.top;
+
+            // 1) Triple EMP shockwave rings (green / blue / green) from the click point
+            [0, 150, 300].forEach((delay, idx) => {
+                setTimeout(() => {
+                    const ring = document.createElement('span');
+                    ring.className = 'cyber-ring' + (idx === 1 ? ' blue' : '');
+                    ring.style.left = cx + 'px';
+                    ring.style.top = cy + 'px';
+                    card.appendChild(ring);
+                    setTimeout(() => ring.remove(), 920);
+                }, delay);
+            });
+
+            // 2) Glitch bursts — at the breach start and again on "access granted"
+            const glitch = (ms) => { card.classList.add('glitching'); setTimeout(() => card.classList.remove('glitching'), ms); };
+            glitch(560);
+            setTimeout(() => glitch(320), 1120);
+
+            // 3) Decrypt overlay: multi-line scramble + live percentage + staged label
+            const ov = document.createElement('div');
+            ov.className = 'cyber-decrypt';
+            ov.innerHTML = '<div class="cd-scramble"></div><div class="cd-label">INITIALIZING</div>' +
+                           '<div class="cd-pct">0%</div><div class="cd-bar"><i></i></div>' +
+                           '<div class="cd-sub"></div><div class="cd-scramble dim"></div>';
+            card.appendChild(ov);
+            const scrs = ov.querySelectorAll('.cd-scramble');
+            const lbl = ov.querySelector('.cd-label');
+            const pctEl = ov.querySelector('.cd-pct');
+            const sub = ov.querySelector('.cd-sub');
+            const scramble = () => scrs.forEach(el => {
+                let s = '';
+                for (let k = 0; k < 26; k++) s += CD_CHARS[Math.floor(Math.random() * CD_CHARS.length)];
+                el.textContent = s;
+            });
+            scramble();
+            const sint = setInterval(scramble, 40);
+
+            // live percentage readout
+            let pct = 0;
+            const pint = setInterval(() => {
+                pct = Math.min(100, pct + Math.floor(Math.random() * 9) + 4);
+                pctEl.textContent = pct + '%';
+                if (pct >= 100) clearInterval(pint);
+            }, 55);
+
+            // staged label
+            setTimeout(() => { lbl.textContent = 'DECRYPTING'; }, 360);
+            setTimeout(() => {
+                // The payoff: a bold "ACCESS GRANTED" reveal, held on screen
+                lbl.innerHTML = '✓ ACCESS GRANTED';
+                lbl.classList.add('granted');
+                clearInterval(pint);
+                pctEl.textContent = '100%';
+                ov.classList.add('flash');                 // bright flash punctuates the reveal
+                clearInterval(sint);                        // freeze the data lines...
+                scramble();
+                scrs.forEach(el => el.classList.add('ok')); // ...as decrypted green
+                sub.textContent = 'FILES DECRYPTED — OPENING…';
+                sub.classList.add('show');
+                // success ring burst
+                const ring = document.createElement('span');
+                ring.className = 'cyber-ring';
+                ring.style.left = cx + 'px';
+                ring.style.top = cy + 'px';
+                card.appendChild(ring);
+                setTimeout(() => ring.remove(), 920);
+            }, 1120);
+
+            // 4) Hold on "ACCESS GRANTED", then hand over to the gallery and clean up
+            setTimeout(() => {
+                clearInterval(sint);
+                clearInterval(pint);
+                ov.remove();
+                openAch(i);
+            }, 2300);
         }
 
-        function renderMonthPhoto(dir) {
-            const img = document.getElementById('mm-img');
-            const ph = document.getElementById('mm-ph');
-            const prev = document.querySelector('.mm-prev');
-            const next = document.querySelector('.mm-next');
-            const dots = document.getElementById('mm-dots');
-            if (!mmPhotos.length) {
-                img.style.display = 'none'; ph.style.display = 'block'; ph.textContent = '📷 No photos yet';
+        function openAch(i) {
+            const a = ACH_DATA[i];
+            if (!a) return;
+            document.getElementById('ach-title').textContent = a.t;
+            achPhotos = (a.photos || []).slice();
+            achIndex = 0;
+            renderAchPhoto(0);
+            document.getElementById('ach-modal').classList.add('open');
+        }
+
+        function renderAchPhoto(dir) {
+            const img = document.getElementById('ach-img');
+            const ph = document.getElementById('ach-ph');
+            const prev = document.querySelector('#ach-photo .mm-prev');
+            const next = document.querySelector('#ach-photo .mm-next');
+            const dots = document.getElementById('ach-dots');
+            const cap = document.getElementById('ach-cap');
+            if (!achPhotos.length) {
+                img.style.display = 'none'; ph.style.display = 'block';
+                ph.textContent = '📷 Photos coming soon — add them to the photos/ folder';
                 prev.style.display = next.style.display = 'none'; dots.innerHTML = '';
+                cap.textContent = '';
                 return;
             }
             ph.style.display = 'none';
-            const multi = mmPhotos.length > 1;
+            const multi = achPhotos.length > 1;
             prev.style.display = next.style.display = multi ? 'flex' : 'none';
-            dots.innerHTML = mmPhotos.map((_, i) => `<span class="dot${i === mmIndex ? ' active' : ''}" onclick="goMonthPhoto(${i})"></span>`).join('');
-            const base = mmPhotos[mmIndex];
+            dots.innerHTML = achPhotos.map((_, i) => `<span class="dot${i === achIndex ? ' active' : ''}" onclick="goAchPhoto(${i})"></span>`).join('');
+            const item = achPhotos[achIndex];
+            cap.textContent = item.c || '';
             img.dataset.try = '';
             img.style.transition = 'none';
             img.style.opacity = '0';
@@ -1369,42 +1682,42 @@
                 });
             };
             img.onerror = function () {
-                if (!this.dataset.try) { this.dataset.try = '1'; this.src = 'photos/' + base + '.jpeg'; }
-                else { img.style.display = 'none'; ph.style.display = 'block'; ph.textContent = '📷 ' + base + ' not found'; }
+                // try .jpeg, then give up on this file and drop it from the set
+                if (!this.dataset.try) { this.dataset.try = '1'; this.src = 'photos/' + item.f + '.jpeg'; return; }
+                achPhotos.splice(achIndex, 1);
+                if (achIndex >= achPhotos.length) achIndex = Math.max(0, achPhotos.length - 1);
+                renderAchPhoto(0);
             };
-            img.src = 'photos/' + base + '.jpg';
+            img.src = 'photos/' + item.f + '.jpg';
         }
 
-        function monthPhoto(dir) {
-            if (mmPhotos.length < 2) return;
-            mmIndex = (mmIndex + dir + mmPhotos.length) % mmPhotos.length;
-            renderMonthPhoto(dir);
+        function achPhoto(dir) {
+            if (achPhotos.length < 2) return;
+            achIndex = (achIndex + dir + achPhotos.length) % achPhotos.length;
+            renderAchPhoto(dir);
         }
-        function goMonthPhoto(i) {
-            if (i === mmIndex) return;
-            const dir = i > mmIndex ? 1 : -1;
-            mmIndex = i;
-            renderMonthPhoto(dir);
+        function goAchPhoto(i) {
+            if (i === achIndex) return;
+            const dir = i > achIndex ? 1 : -1;
+            achIndex = i;
+            renderAchPhoto(dir);
         }
-        // Swipe support (iOS-style)
+        function closeAch(e) {
+            if (e && e.target && e.target.id !== 'ach-modal') return; // ignore clicks inside the card
+            document.getElementById('ach-modal').classList.remove('open');
+        }
+        // Swipe support (mobile)
         (function () {
-            const area = document.getElementById('mm-photo');
+            const area = document.getElementById('ach-photo');
             if (!area) return;
-            area.addEventListener('touchstart', function (e) { mmTouchX = e.touches[0].clientX; }, { passive: true });
+            area.addEventListener('touchstart', function (e) { achTouchX = e.touches[0].clientX; }, { passive: true });
             area.addEventListener('touchend', function (e) {
-                if (mmTouchX === null) return;
-                const dx = e.changedTouches[0].clientX - mmTouchX;
-                if (Math.abs(dx) > 40) monthPhoto(dx < 0 ? 1 : -1);
-                mmTouchX = null;
+                if (achTouchX === null) return;
+                const dx = e.changedTouches[0].clientX - achTouchX;
+                if (Math.abs(dx) > 40) achPhoto(dx < 0 ? 1 : -1);
+                achTouchX = null;
             }, { passive: true });
         })();
-
-        function closeMonthDetail(e) {
-            if (e && e.target && e.target.id !== 'month-modal') return; // ignore clicks inside the card
-            document.getElementById('month-modal').classList.remove('open');
-        }
-
-        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeMonthDetail(); });
 
         // Quiz System
         let quizAnswered = false;
