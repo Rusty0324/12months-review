@@ -5,3 +5,5 @@
 *.heic
 *.PNG
 *.png
+.claude/
+publish/
