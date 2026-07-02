@@ -275,7 +275,7 @@
         .stat-kanji { font-family: 'Noto Sans JP', sans-serif; font-size: 0.8em; color: var(--kin-gold); opacity: 0.7; margin-top: 5px; }
         .progress-container { width: 100%; height: 30px; background: #1a1f3a; border-radius: 15px; margin: 20px 0;
             overflow: hidden; border: 2px solid var(--cyber-green); }
-        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue), var(--kin-gold));
+        .progress-bar { height: 100%; background: linear-gradient(90deg, var(--cyber-green), var(--cyber-blue), var(--cyber-green));
             transition: width 1s ease-out; display: flex; align-items: center; justify-content: center; color: var(--kuro-black); font-weight: bold; }
         .month-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; margin-top: 40px; }
         .month-card { background: linear-gradient(135deg, #1a1f3a, #252b4a); border: 2px solid var(--cyber-green);
@@ -1275,31 +1275,141 @@
             filter: drop-shadow(0 4px 8px rgba(0,0,0,0.5)); animation: nsScan 5.5s ease-in-out infinite; }
         @keyframes nsScan { 0% { left: 8%; top: 20%; } 33% { left: 24%; top: 52%; } 66% { left: 10%; top: 72%; } 100% { left: 8%; top: 20%; } }
 
-        /* ---- Scene 4 — Earn credentials ---- */
-        .cr-scene { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center;
-            justify-content: center; gap: clamp(10px,2.4vh,26px); padding: 4%;
-            background: radial-gradient(ellipse at 50% 38%, #16244d, #0a0f24 74%); }
-        .cr-cap { color: var(--kin-gold); font-size: clamp(0.95em,1.5vw,1.2em); max-width: 760px; text-align: center; line-height: 1.5; }
-        .cr-cap b { color: var(--cyber-green); }
-        .cr-badges { display: flex; gap: clamp(12px,3vw,40px); flex-wrap: wrap; justify-content: center; }
-        .cr-badge { width: clamp(112px,14vw,158px); text-align: center; position: relative;
-            opacity: 0; transform: translateY(24px) scale(0.9); animation: crIn 0.6s ease forwards; }
-        .cr-badge.b1 { animation-delay: 0.2s; } .cr-badge.b2 { animation-delay: 0.4s; }
-        .cr-badge.b3 { animation-delay: 0.6s; } .cr-badge.b4 { animation-delay: 0.8s; }
+        /* ---- Scene 4 — Neural Skill Constellation (reused keyframes kept) ---- */
         @keyframes crIn { to { opacity: 1; transform: none; } }
-        .cr-medal { position: relative; width: clamp(92px,11vw,124px); aspect-ratio: 1; margin: 0 auto; }
-        .cr-medal > svg { width: 100%; height: 100%; }
-        .cr-ring-fill { stroke-dasharray: var(--circ); stroke-dashoffset: var(--circ); animation: crFill 1.6s 0.5s ease-out forwards; }
         @keyframes crFill { to { stroke-dashoffset: var(--off); } }
-        .cr-ic { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; }
-        .cr-ic svg { width: 44%; height: 44%; animation: crIcon 3s ease-in-out infinite; }
         @keyframes crIcon { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-3px) scale(1.06); } }
-        .cr-name { color: var(--cyber-blue); font-size: 0.9em; margin-top: 8px; font-weight: 700; }
-        .cr-pct { color: var(--kin-gold); font-family: 'Orbitron', sans-serif; font-size: 0.8em; margin-top: 2px; }
-        .cr-owl { position: absolute; left: 5%; bottom: 6%; width: clamp(70px,9vw,110px); height: auto; z-index: 3;
-            filter: drop-shadow(0 6px 10px rgba(0,0,0,0.4)); animation: nxcBob 3s ease-in-out infinite; }
-        .cr-owl .lid { transform-box: fill-box; transform-origin: center; animation: crBlink 4s ease-in-out infinite; }
-        @keyframes crBlink { 0%,92%,100% { transform: scaleY(0); } 96% { transform: scaleY(1); } }
+        /* ---- Scene 4 — NEURAL SKILL CONSTELLATION (Earn Credentials) ---- */
+        .cr-scene { position: absolute; inset: 0; overflow: hidden; display: block; min-height: 0;
+            background: radial-gradient(ellipse at 50% 42%, #142a4a 0%, #0a1330 60%, #060a1c 100%); }
+
+        /* slim gold RPG pill, top-centre */
+        .cr-scene .cr-level { position: absolute; top: 3.5%; left: 50%; transform: translateX(-50%); z-index: 6; }
+
+        /* full-stage aspect-locked constellation svg — geometry can never overflow */
+        .cr-const { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; }
+
+        /* starfield twinkle */
+        .cr-stars circle { opacity: .5; animation: crTwinkle 3.4s ease-in-out infinite; }
+        .cr-stars circle:nth-child(2n) { animation-delay: 1.1s; }
+        .cr-stars circle:nth-child(3n) { animation-delay: 2.2s; }
+        @keyframes crTwinkle { 0%,100% { opacity: .18; } 50% { opacity: .7; } }
+
+        /* connection wires draw in from the core (pathLength=1) — the signature reveal */
+        .cr-wire { stroke-dasharray: 1; stroke-dashoffset: 1; opacity: 0;
+            filter: drop-shadow(0 0 3px rgba(0,255,120,0.5));
+            animation: crDraw .9s var(--d) ease-out forwards; }
+        @keyframes crDraw { 0% { stroke-dashoffset: 1; opacity: 0; } 12% { opacity: .9; } 100% { stroke-dashoffset: 0; opacity: .7; } }
+
+        /* data pulses travelling core -> node */
+        .cr-pulse { opacity: 0; offset-rotate: 0deg; filter: drop-shadow(0 0 5px #7dffc0);
+            animation: crPulse 2.6s var(--pd) ease-in-out infinite; }
+        @keyframes crPulse {
+            0% { offset-distance: 0%; opacity: 0; }
+            8% { opacity: 1; }
+            70% { opacity: 1; }
+            100% { offset-distance: 100%; opacity: 0; } }
+
+        /* AREA nodes (kept education areas) */
+        .cr-node { opacity: 0; animation: crNodeIn .5s var(--nd) cubic-bezier(.2,.9,.3,1.3) forwards; }
+        @keyframes crNodeIn { 0% { opacity: 0; } 100% { opacity: 1; } }
+        .cr-ring { stroke-dasharray: var(--circ); stroke-dashoffset: var(--circ);
+            animation: crFill 1.4s calc(var(--nd) + .3s) ease-out forwards; }  /* crFill reused */
+        .cr-nic { transform-box: fill-box; transform-origin: center; animation: crIcon 3.4s ease-in-out infinite; } /* crIcon reused */
+
+        /* AREA labels rendered as SVG <text> inside the viewBox — no letterbox drift */
+        .cr-albl-n { fill: var(--shiro-white); font-family: 'Space Grotesk', sans-serif; font-weight: 700; font-size: 12px; }
+        .cr-albl-p { font-family: 'Orbitron', sans-serif; font-size: 9px; letter-spacing: .4px; }
+
+        /* TRAIT crests (SVG) */
+        .cr-trait { opacity: 0; transform-box: fill-box; transform-origin: center;
+            animation: crNodeIn .5s var(--td) ease forwards; }  /* opacity-only: must NOT clobber the SVG translate() */
+        .cr-trait .crest, .cr-trait .crest-ic { transform-box: fill-box; transform-origin: center;
+            animation: crCrest 3s ease-in-out infinite; }
+        .cr-trait:nth-of-type(2) .crest, .cr-trait:nth-of-type(2) .crest-ic { animation-delay: .6s; }
+        .cr-trait:nth-of-type(3) .crest, .cr-trait:nth-of-type(3) .crest-ic { animation-delay: 1.2s; }
+        @keyframes crCrest { 0%,100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.05); } }
+        .cr-tlbl { font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: .6px; font-size: 9px; }
+
+        /* central curiosity core */
+        .cr-core { position: absolute; left: 50%; top: 47.5%; width: clamp(88px,13vw,128px); max-width: 26%; aspect-ratio: 1;
+            transform: translate(-50%,-50%); z-index: 5; display: grid; place-items: center;
+            opacity: 0; animation: crCoreIn .6s ease-out forwards; }
+        @keyframes crCoreIn { 0% { opacity: 0; transform: translate(-50%,-50%) scale(.6); } 100% { opacity: 1; transform: translate(-50%,-50%) scale(1); } }
+        .cr-halo { position: absolute; inset: -44%; border-radius: 50%; z-index: 0;
+            background: radial-gradient(circle, rgba(0,255,120,0.5), rgba(0,212,255,0.14) 60%, transparent 72%);
+            animation: crCorePulse 4s ease-in-out infinite; }
+        .cr-core-svg { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 1; overflow: visible; }
+        .cr-r1 { transform-box: fill-box; transform-origin: center; animation: crCoreSpin 14s linear infinite; }
+        .cr-r2 { transform-box: fill-box; transform-origin: center; animation: crCoreSpin2 18s linear infinite; }
+        .cr-disc { transform-box: fill-box; transform-origin: center; animation: crCorePulse 4s ease-in-out infinite;
+            filter: drop-shadow(0 0 14px rgba(0,255,80,0.6)); }
+        @keyframes crCoreSpin { to { transform: rotate(360deg); } }
+        @keyframes crCoreSpin2 { to { transform: rotate(-360deg); } }
+        @keyframes crCorePulse { 0%,100% { transform: scale(1); opacity: .95; } 50% { transform: scale(1.06); opacity: 1; } }
+        /* glossy sphere highlight + magnifier "explore" icon */
+        .cr-gloss { transform-box: view-box; transform-origin: 60px 60px; animation: crCorePulse 4s ease-in-out infinite; }
+        .cr-mag { transform-box: view-box; transform-origin: 60px 60px; filter: drop-shadow(0 1px 3px rgba(0,0,0,0.5));
+            animation: crMagScan 5.5s ease-in-out infinite; }
+        .cr-mag-tw { transform-box: view-box; transform-origin: 53px 55px; animation: crMagTw 2.4s ease-in-out infinite; }
+        @keyframes crMagScan { 0%,100% { transform: translate(-4px,-2px) rotate(-6deg); } 50% { transform: translate(4px,2px) rotate(6deg); } }
+        @keyframes crMagTw { 0%,100% { opacity: 0; transform: scale(.3); } 50% { opacity: 1; transform: scale(1.15); } }
+        /* orbiting curiosity tokens */
+        .cr-orbiters { position: absolute; inset: 0; z-index: 4; pointer-events: none; animation: crOrbit 16s linear infinite; }
+        .cr-orbiters i { position: absolute; left: 50%; top: 50%; transform: rotate(var(--a)) translateY(calc(-1 * clamp(40px,6vw,56px))); }
+        .cr-orbiters b { display: grid; place-items: center; width: 21px; height: 21px; margin: -10.5px 0 0 -10.5px;
+            border-radius: 50%; font-family: 'Orbitron', sans-serif; font-weight: 800; font-size: 11px; line-height: 1;
+            color: #eafff4; background: rgba(6,14,30,0.92); border: 1px solid rgba(0,255,65,0.55);
+            box-shadow: 0 0 10px rgba(0,255,65,0.45), inset 0 0 6px rgba(0,255,65,0.25);
+            animation: crOrbitRev 16s linear infinite; }
+        .cr-orbiters i:nth-child(1) b { color: #6fe9ff; border-color: rgba(0,212,255,0.6); box-shadow: 0 0 10px rgba(0,212,255,0.5), inset 0 0 6px rgba(0,212,255,0.25); }
+        .cr-orbiters i:nth-child(2) b { color: #ffd76b; border-color: rgba(230,180,34,0.65); box-shadow: 0 0 10px rgba(230,180,34,0.5), inset 0 0 6px rgba(230,180,34,0.25); }
+        @keyframes crOrbit { to { transform: rotate(360deg); } }
+        @keyframes crOrbitRev { to { transform: rotate(-360deg); } }
+        /* CURIOSITY wordmark below the orb */
+        .cr-word { position: absolute; left: 50%; bottom: -20%; transform: translateX(-50%); white-space: nowrap; z-index: 3;
+            font-family: 'Orbitron', sans-serif; font-weight: 800; letter-spacing: 3px; font-size: clamp(.5em,1vw,.72em);
+            background: linear-gradient(90deg,#00ff41,#00d4ff,#e6b422,#00ff41); background-size: 200% 100%;
+            -webkit-background-clip: text; background-clip: text; color: transparent;
+            filter: drop-shadow(0 0 8px rgba(0,255,65,0.35)); animation: crWordShine 5s linear infinite; }
+        @keyframes crWordShine { to { background-position: 200% 0; } }
+
+        /* 50+ HRS chip beside the core */
+        .cr-hrs { position: absolute; left: 65%; top: 47.5%; transform: translateY(-50%); z-index: 6;
+            display: flex; align-items: baseline; gap: 2px; padding: 5px 11px; border-radius: 12px; max-width: 34%;
+            background: rgba(6,14,30,0.72); border: 1px solid rgba(0,255,65,0.45); box-shadow: 0 0 18px rgba(0,255,65,0.25);
+            opacity: 0; animation: crNodeIn .5s 1.4s ease forwards; }  /* opacity-only: preserve translateY(-50%) */
+        .cr-hrs .num, .cr-hrs .plus { font-family: 'Orbitron', sans-serif; font-weight: 900; color: var(--cyber-green);
+            font-size: clamp(1.3em,2.8vw,2em); text-shadow: 0 0 12px rgba(0,255,65,0.6); line-height: 1; }
+        .cr-hrs .lbl { font-family: 'Orbitron', sans-serif; font-size: clamp(.42em,.8vw,.56em); letter-spacing: 1px;
+            color: #bfe9ff; line-height: 1.1; margin-left: 4px; }
+        .cr-hrs.pop { opacity: 1; animation: crHrsPop .5s ease; }  /* keep visible: crHrsPop overrides the fade's forwards-fill */
+        @keyframes crHrsPop { 0%,100% { transform: translateY(-50%) scale(1); } 45% { transform: translateY(-50%) scale(1.09); } }
+
+        /* curiosity mindset message, pinned to bottom padding */
+        .cr-msg { position: absolute; left: 50%; bottom: 3%; transform: translateX(-50%); z-index: 6; text-align: center;
+            max-width: 92%; color: #cfe0f5; font-size: clamp(.6em,1.05vw,.8em); line-height: 1.35;
+            opacity: 0; animation: crNodeIn .6s 1.6s ease forwards; }  /* opacity-only: preserve translateX(-50%) */
+        .cr-msg b { color: var(--cyber-green); }
+
+        @media (max-width: 640px) {
+            .cr-hrs { left: 60%; padding: 4px 8px; }
+            .cr-orbiters b { width: 17px; height: 17px; margin: -8.5px 0 0 -8.5px; font-size: 9px; }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+            /* disable all large motion; show everything in final state */
+            .cr-wire { animation: none; stroke-dasharray: 1; stroke-dashoffset: 0; opacity: .6; }
+            .cr-pulse { animation: none; opacity: 0; }
+            .cr-node, .cr-trait, .cr-msg { animation: none; opacity: 1; }
+            .cr-core { animation: none; opacity: 1; transform: translate(-50%,-50%); }
+            .cr-hrs { animation: none; opacity: 1; transform: translateY(-50%); }
+            .cr-r1, .cr-r2, .cr-disc, .cr-halo, .cr-stars circle, .cr-nic,
+            .cr-gloss, .cr-mag, .cr-mag-tw, .cr-word,
+            .cr-trait .crest, .cr-trait .crest-ic { animation: none; }
+            .cr-orbiters { display: none; }
+            .cr-ring { animation: none; stroke-dashoffset: var(--off); }
+        }
 
         /* ---- Scene 5 — Enjoy! ---- */
         .ej-scene { position: absolute; inset: 0; overflow: hidden; display: flex; flex-direction: column; align-items: center;
@@ -1398,21 +1508,6 @@
             font-family: 'Orbitron', sans-serif; font-weight: 700; letter-spacing: 1px; font-size: clamp(0.72em,1.2vw,0.9em); }
         .cr-level .lvstar { display: inline-block; animation: crStar 2.4s ease-in-out infinite; }
         @keyframes crStar { 0%,100% { transform: rotate(0) scale(1); } 50% { transform: rotate(22deg) scale(1.25); } }
-        .cr-xpbar { width: clamp(200px,34vw,360px); height: 12px; border-radius: 999px; background: rgba(230,180,34,0.14);
-            border: 1px solid rgba(230,180,34,0.3); overflow: hidden; }
-        .cr-xpbar i { display: block; height: 100%; width: 0; border-radius: 999px; background: linear-gradient(90deg,#e6b422,#00ff41);
-            box-shadow: 0 0 12px rgba(230,180,34,0.6); animation: crXp 2s 0.4s ease-out forwards; }
-        @keyframes crXp { to { width: 68%; } }
-        .cr-medal .cr-shine { position: absolute; inset: -12%; border-radius: 50%; z-index: 0;
-            background: conic-gradient(from 0deg, transparent, rgba(255,255,255,0.22), transparent 38%); animation: crSpin 4.5s linear infinite; }
-        @keyframes crSpin { to { transform: rotate(360deg); } }
-        .cr-medal > svg, .cr-ic { position: relative; z-index: 1; }
-        .cr-sparkle { position: absolute; color: #fff; font-size: 0.9em; opacity: 0; z-index: 2; animation: crSparkle 2.6s ease-in-out infinite; }
-        @keyframes crSparkle { 0%,100% { opacity: 0; transform: scale(0.4); } 50% { opacity: 1; transform: scale(1.2); } }
-        .cr-xp-pop { position: absolute; left: 13%; bottom: 26%; z-index: 4; color: var(--cyber-green); font-family: 'Orbitron', sans-serif;
-            font-weight: 700; font-size: 0.9em; text-shadow: 0 0 10px rgba(0,255,65,0.6); opacity: 0; animation: crPop 2.6s ease-in-out infinite; }
-        @keyframes crPop { 0% { opacity: 0; transform: translateY(0); } 30% { opacity: 1; } 100% { opacity: 0; transform: translateY(-34px); } }
-
         /* ===== Scene 3 (rebuilt) — smart CAREER TRAJECTORY HUD ===== */
         .sn-scene { position: absolute; inset: 0; overflow: hidden;
             background: radial-gradient(ellipse at 78% 46%, #16244d 0%, #0b1330 55%, #070b1c 100%); }
@@ -1818,52 +1913,102 @@
         }
         @keyframes mmInUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
         @keyframes mmZoom { from { opacity: 0; transform: scale(0.86); } to { opacity: 1; transform: none; } }
-        /* ===== Feedback from IBMers (slide 5) — animated "Wall of Appreciation" ===== */
+        /* ===== Feedback from IBMers (slide 5) — SPOTLIGHT ON THREE + QUIET STRIP (team_feedback.log) ===== */
         #slide-5.active { display: flex; flex-direction: column; }
-        #slide-5 .fb-intro { text-align: center; }
-        .fb-sub { color: var(--kin-gold); font-size: clamp(0.9em, 1.25vw, 1.1em); max-width: 900px; margin: 2px auto 0; line-height: 1.4; }
+        #slide-5 .fb-intro { text-align: center; flex: 0 0 auto; }
+        .fb-sub { color: var(--kin-gold); font-size: clamp(0.88em, 1.2vw, 1.05em); max-width: 900px; margin: 2px auto 0; line-height: 1.4; }
         .fb-sub b { color: var(--cyber-green); }
-        .fb-wall { position: relative; flex: 1 1 auto; width: 100%; min-height: clamp(340px, 50vh, 500px); margin-top: 6px;
-            display: flex; flex-direction: column; align-items: center; gap: clamp(6px,1.4vh,14px); overflow: hidden; }
-        /* Grateful hub medallion */
-        .fb-wall-hub { display: flex; align-items: center; gap: 12px; z-index: 2; flex: 0 0 auto; }
-        .fb-hub-photo { width: clamp(44px,4.6vw,60px); aspect-ratio: 1; border-radius: 50%; overflow: hidden; flex: none;
-            border: 3px solid var(--cyber-green); box-shadow: 0 0 18px rgba(0,255,65,0.5); animation: hubPulse 3s ease-in-out infinite; }
-        .fb-hub-photo img { width: 100%; height: 100%; object-fit: cover; transform: scale(1.3); transform-origin: 49% 58%; }
-        @keyframes hubPulse { 0%,100% { box-shadow: 0 0 14px rgba(0,255,65,0.4); } 50% { box-shadow: 0 0 30px rgba(0,255,65,0.85); } }
-        .fb-hub-tag { color: #eaf3ff; font-size: clamp(0.82em,1.15vw,1em); }
-        .fb-hub-tag b { color: var(--kin-gold); }
-        /* Ambient floating hearts behind the wall */
-        .fb-wall-hearts { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; }
-        .fb-wall-hearts span { position: absolute; opacity: 0; line-height: 1; text-shadow: 0 0 8px currentColor; animation: heartFloat linear infinite; }
-        @keyframes heartFloat { 0% { transform: translateY(16px) scale(0.6) rotate(-8deg); opacity: 0; }
-            20% { opacity: 0.55; } 80% { opacity: 0.55; } 100% { transform: translateY(-96px) scale(1) rotate(8deg); opacity: 0; } }
-        /* The mosaic grid — every quote at once */
-        .fb-wall-grid { position: relative; z-index: 1; width: 100%; flex: 1 1 auto; display: grid;
-            grid-template-columns: repeat(4, 1fr); gap: clamp(8px,1vw,15px); align-content: center; }
-        .fb-tile { position: relative; margin: 0; padding: clamp(9px,1.3vh,14px) 14px 11px; border-radius: 14px;
-            background: linear-gradient(155deg, rgba(22,30,52,0.96), rgba(11,16,30,0.96)); border: 1px solid rgba(0,255,65,0.4);
-            box-shadow: 0 8px 22px rgba(0,0,0,0.45); opacity: 0; transform: translateY(18px) scale(0.9) rotate(var(--tilt));
-            animation: tileIn 0.55s cubic-bezier(.2,.8,.3,1.35) both calc(var(--i) * 0.07s + 0.15s),
-                       tilePulse 4.2s ease-in-out infinite calc(var(--i) * 0.07s + 0.8s);
-            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; }
-        @keyframes tileIn { to { opacity: 1; transform: translateY(0) scale(1) rotate(var(--tilt)); } }
-        @keyframes tilePulse { 0%,100% { box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 10px rgba(0,255,65,0.06); }
-            50% { box-shadow: 0 8px 22px rgba(0,0,0,0.45), 0 0 20px rgba(0,255,65,0.22); } }
-        .fb-tile::before { content: '\201C'; position: absolute; top: -3px; left: 9px; font-family: Georgia, serif;
-            font-size: 1.7em; color: var(--kin-gold); opacity: 0.5; }
-        .fb-tile blockquote { margin: 5px 0 0; color: #f4fbff; font-size: clamp(0.74em,0.92vw,0.9em); line-height: 1.4; font-weight: 600; }
-        .fb-tile-role { display: inline-block; font-family: 'Orbitron', sans-serif; font-size: 0.55em; letter-spacing: 1.5px; padding: 2px 9px; border-radius: 999px; }
-        .fb-tile.role-lead { border-color: rgba(230,180,34,0.6); }
-        .fb-tile.role-lead .fb-tile-role { color: #1a1200; background: linear-gradient(90deg,#ffd23a,#e6b422); }
-        .fb-tile.role-col .fb-tile-role { color: #04160b; background: linear-gradient(90deg,#00ff41,#19e5ff); }
-        .fb-tile:hover { transform: translateY(-7px) scale(1.05) rotate(0deg) !important; z-index: 5;
-            box-shadow: 0 16px 34px rgba(0,0,0,0.55), 0 0 26px rgba(0,255,65,0.4) !important; border-color: var(--cyber-green); }
-        .fb-tile.role-lead:hover { box-shadow: 0 16px 34px rgba(0,0,0,0.55), 0 0 26px rgba(230,180,34,0.55) !important; border-color: var(--kin-gold); }
-        .fb-aura-cap { text-align: center; color: var(--cyber-blue); font-size: 0.86em; margin-top: 4px; opacity: 0.85; flex: 0 0 auto; }
+
+        /* Three hero testimonials — the headline voices, named + photographed */
+        .fb-heroes { flex: 1 1 auto; width: 100%; margin-top: clamp(10px, 1.6vh, 20px);
+            display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(14px, 1.5vw, 24px);
+            align-content: center; }
+
+        .fb-hero { --accent: var(--cyber-green); --accent-soft: rgba(0,255,65,0.4);
+            position: relative; display: flex; flex-direction: column; align-items: center; text-align: center;
+            padding: clamp(16px,2.2vh,26px) clamp(14px,1.4vw,22px) clamp(14px,1.8vh,22px);
+            border-radius: 18px; overflow: hidden;
+            background: linear-gradient(160deg, rgba(24,32,56,0.96), rgba(10,15,30,0.96));
+            border: 1px solid rgba(120,140,170,0.22); box-shadow: 0 8px 26px rgba(0,0,0,0.45);
+            opacity: 0; transform: translateY(20px);
+            animation: fbHeroIn 0.6s cubic-bezier(.2,.7,.3,1) both calc(var(--i) * 0.14s + 0.15s);
+            transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease; cursor: default; }
+        @keyframes fbHeroIn { to { opacity: 1; transform: translateY(0); } }
+
+        /* accent variants */
+        .fb-hero.a-gold  { --accent: var(--kin-gold);   --accent-soft: rgba(230,180,34,0.45); }
+        .fb-hero.a-cyan  { --accent: var(--cyber-blue);  --accent-soft: rgba(0,212,255,0.42); }
+        .fb-hero.a-green { --accent: var(--cyber-green); --accent-soft: rgba(0,255,65,0.42); }
+
+        /* top accent bar */
+        .fb-hero::before { content: ''; position: absolute; top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--accent), transparent); opacity: 0.8; }
+
+        /* portrait with glowing ring */
+        .fb-photo { width: clamp(72px, 9vh, 104px); height: clamp(72px, 9vh, 104px); border-radius: 50%;
+            overflow: hidden; flex: none; border: 3px solid var(--accent);
+            box-shadow: 0 0 0 4px rgba(255,255,255,0.03), 0 0 20px var(--accent-soft);
+            background: rgba(255,255,255,0.04); }
+        .fb-photo img { width: 100%; height: 100%; object-fit: cover; }
+        .fb-photo.ph-john img { object-position: center 26%; }
+        /* placeholder look when no image loads */
+        .fb-photo.is-placeholder { display: flex; align-items: center; justify-content: center;
+            font-family: 'Courier New', monospace; color: var(--accent); font-size: 1.7em; }
+
+        .fb-name { margin-top: 12px; color: #ffffff; font-family: 'Space Grotesk','Courier New',monospace;
+            font-weight: 700; font-size: clamp(1.05em, 1.35vw, 1.35em); letter-spacing: 0.5px; }
+        .fb-role2 { margin-top: 3px; font-family: 'Courier New', monospace; font-weight: 700;
+            font-size: 0.66em; letter-spacing: 1.5px; color: var(--accent); text-transform: uppercase; }
+
+        .fb-hero blockquote { position: relative; margin: clamp(10px,1.5vh,16px) 0 0; z-index: 1;
+            color: #eef6ff; font-family: 'Space Grotesk','Courier New',monospace;
+            font-size: clamp(0.82em, 0.98vw, 0.98em); line-height: 1.55; font-weight: 500; }
+        /* big translucent opening quote mark */
+        .fb-hero blockquote::before { content: '\201C'; position: absolute; z-index: -1;
+            top: -0.55em; left: 50%; transform: translateX(-50%);
+            font-family: Georgia, serif; font-size: 3.2em; line-height: 1; color: var(--accent); opacity: 0.14; }
+
+        .fb-verified { margin-top: auto; padding-top: clamp(8px,1.2vh,14px);
+            font-family: 'Courier New', monospace; font-size: 0.6em; letter-spacing: 0.8px;
+            color: rgba(140,170,205,0.7); }
+        .fb-verified b { color: var(--accent); }
+
+        /* SIGNATURE spotlight: one hero lit at a time — lift + glow + single sheen wipe */
+        .fb-hero::after { content: ''; position: absolute; inset: 0; border-radius: 18px; pointer-events: none;
+            background: linear-gradient(115deg, transparent 40%, rgba(255,255,255,0.10) 50%, transparent 60%);
+            opacity: 0; transform: translateX(-30%); transition: opacity 0.5s ease, transform 1.3s ease; }
+        .fb-hero.fb-lit { transform: translateY(-8px); border-color: var(--accent);
+            box-shadow: 0 16px 34px rgba(0,0,0,0.55), 0 0 30px var(--accent-soft); }
+        .fb-hero.fb-lit::after { opacity: 1; transform: translateX(30%); }
+        .fb-hero:hover { transform: translateY(-8px); border-color: var(--accent);
+            box-shadow: 0 16px 34px rgba(0,0,0,0.55), 0 0 30px var(--accent-soft); }
+
+        /* Quiet strip: the remaining voices as a slow anonymous ticker */
+        .fb-more { flex: 0 0 auto; margin-top: clamp(10px,1.6vh,18px); position: relative; overflow: hidden;
+            border-radius: 12px; padding: 9px 0; background: rgba(6,10,22,0.5);
+            border: 1px solid rgba(0,255,65,0.16); -webkit-mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent);
+            mask-image: linear-gradient(90deg, transparent, #000 6%, #000 94%, transparent); }
+        .fb-track { display: inline-flex; gap: 30px; white-space: nowrap; padding-left: 30px;
+            animation: fbMarquee 34s linear infinite; will-change: transform; }
+        .fb-more:hover .fb-track { animation-play-state: paused; }
+        @keyframes fbMarquee { to { transform: translateX(-50%); } }
+        .fb-quip { font-family: 'Space Grotesk','Courier New',monospace; font-size: 0.82em; color: #d6e2f2; }
+        .fb-quip .fb-dot { display: inline-block; width: 7px; height: 7px; border-radius: 50%;
+            background: var(--cyber-green); box-shadow: 0 0 8px var(--cyber-green); margin-right: 8px; vertical-align: 1px; }
+        .fb-quip .fb-anon { color: rgba(130,160,200,0.6); font-family: 'Courier New', monospace; font-size: 0.85em; margin-left: 8px; }
+
+        .fb-aura-cap { text-align: center; color: var(--cyber-blue); font-size: 0.82em; margin-top: clamp(6px,1vh,12px); opacity: 0.85; flex: 0 0 auto; }
         .fb-aura-cap b { color: var(--kin-gold); }
-        @media (max-width: 1000px) { .fb-wall-grid { grid-template-columns: repeat(3, 1fr); } }
-        @media (max-width: 680px) { .fb-wall-grid { grid-template-columns: repeat(2, 1fr); } }
+        .fb-aura-cap .fb-eof { font-family: 'Courier New', monospace; color: var(--cyber-green); opacity: 0.8; letter-spacing: 1px; }
+
+        @media (max-width: 900px) { .fb-heroes { grid-template-columns: 1fr; gap: 12px; } .fb-hero { flex-direction: row; text-align: left; gap: 14px; align-items: flex-start; } .fb-hero blockquote::before { display: none; } .fb-verified { display: none; } }
+
+        @media (prefers-reduced-motion: reduce) {
+            .fb-hero { animation: none; opacity: 1; transform: none; }
+            .fb-hero::after { transition: none; }
+            .fb-hero.fb-lit { transform: none; }
+            .fb-track { animation: none; }
+        }
     </style>
 </head>
 <body>
@@ -2064,18 +2209,18 @@
                 </div>
                 <div class="stat-card">
                     <div class="stat-number" id="stat-bad">0</div>
-                    <div class="stat-label">Hours I had a tough time<br>(wrestling over-complicated IBM systems)</div>
+                    <div class="stat-label">Hours I had challenging time<br>(wrestling over-complicated IBM systems)</div>
                 </div>
                 <div class="stat-card">
                     <div class="stat-number" id="stat-enjoy">0%</div>
                     <div class="stat-label">Enjoyed my time at IBM</div>
                 </div>
             </div>
-            <h3 style="margin-top: 40px;">Would I recommend this placement to you? 🚀</h3>
+            <h3 style="margin-top: 40px;">Would I recommend this placement to you?</h3>
             <div class="progress-container">
                 <div class="progress-bar" id="annual-progress" style="width: 0%">0%</div>
             </div>
-            <h3 style="margin-top: 34px; text-align: center;">My IBM Journey 🛤️</h3>
+            <h3 style="margin-top: 34px; text-align: center;">My IBM Journey</h3>
             <div class="journey-track" id="journey-track"></div>
             <p class="journey-hint" id="journey-hint">👆 Click a milestone to relive the moments 📸</p>
             <div class="journey-gallery" id="journey-gallery"></div>
@@ -2089,7 +2234,7 @@
                 <span class="terminal-dot dot-green"></span>
                 <span class="terminal-title">achievements.dat</span>
             </div>
-            <h2 data-kanji="達成">KEY ACHIEVEMENTS</h2>
+            <h2>KEY ACHIEVEMENTS</h2>
             <p style="text-align: center; color: var(--kin-gold); margin-bottom: 18px;">
                 Real wins from my placement year — impact, growth, and a lot of learning 🌱
             </p>
@@ -2229,17 +2374,11 @@
             </div>
             <div class="fb-intro">
                 <h2>FEEDBACK FROM IBMers</h2>
-                <p class="fb-sub">A whole year of kind words from across CSS — <b>all of them, right here</b> 💚</p>
+                <p class="fb-sub">A whole year of kind words from across CSS — here are <b>three voices</b> that meant the most.</p>
             </div>
-            <div class="fb-wall" id="fb-wall">
-                <div class="fb-wall-hearts" id="fb-wall-hearts"></div>
-                <div class="fb-wall-hub">
-                    <span class="fb-hub-photo"><img src="photos/Me.jpg" alt="Rusty"></span>
-                    <span class="fb-hub-tag">Grateful for <b>every single one</b> 🙏</span>
-                </div>
-                <div class="fb-wall-grid" id="fb-grid"><!-- tiles injected by initFeedback() --></div>
-            </div>
-            <div class="fb-aura-cap">🔐 Authentic testimonials · sources kept anonymous · and <b>so many more</b> kind words than shown 🙏</div>
+            <div class="fb-heroes" id="fb-heroes"><!-- hero cards injected by initFeedback() --></div>
+            <div class="fb-more"><div class="fb-track" id="fb-track"><!-- ticker injected by initFeedback() --></div></div>
+            <div class="fb-aura-cap">🔐 Authentic testimonials · featured voices named with permission · <b>+5 more colleagues</b> across CSS kept anonymous · <span class="fb-eof">▸ EOF</span></div>
         </div>
 
         <!-- Slide 6: Interactive Quiz -->
@@ -2251,8 +2390,8 @@
                 <span class="terminal-title">security_quiz.exe</span>
             </div>
             <div class="rq-bg" id="rq-bg"></div>
-            <h2 data-kanji="診断">HOW MUCH DO YOU KNOW ABOUT RUSTY?!</h2>
-            <p class="rquiz-sub">🎌 4 questions · shout your answers out loud · let's see who really knows me! 🐸</p>
+            <h2>HOW MUCH DO YOU KNOW ABOUT RUSTY?!</h2>
+            <p class="rquiz-sub">4 questions · shout your answers out loud · let's see who really knows me!</p>
             <div class="rquiz" id="rquiz">
                 <!-- Scoreboard + progress -->
                 <div class="rquiz-hud" id="rquiz-hud" style="display:none;">
@@ -3851,58 +3990,151 @@
                 badge: '📜', kanji: '学び', title: 'Earn Credentials',
                 desc: 'Treat learning like a game — earn <b>XP</b> and level up through <b>Your Learning</b> across quantum computing, cybersecurity, management skills and more.',
                 build: () => {
-                    const CIRC = 327; // 2πr, r≈52
-                    const icAtom = `<svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="4" fill="#19e5ff"/><g fill="none" stroke="#19e5ff" stroke-width="2"><ellipse cx="24" cy="24" rx="20" ry="8"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(60 24 24)"/><ellipse cx="24" cy="24" rx="20" ry="8" transform="rotate(120 24 24)"/></g></svg>`;
-                    const icShield = `<svg viewBox="0 0 48 48"><path d="M24 4 L40 10 V24 Q40 37 24 44 Q8 37 8 24 V10 Z" fill="none" stroke="#00ff41" stroke-width="3"/><path d="M15 24 l6 6 L34 16" fill="none" stroke="#00ff41" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
-                    const icChart = `<svg viewBox="0 0 48 48"><g fill="#e6b422"><rect x="8" y="26" width="7" height="16"/><rect x="20" y="18" width="7" height="24"/><rect x="32" y="10" width="7" height="32"/></g></svg>`;
-                    const icStar = `<svg viewBox="0 0 48 48"><path d="M24 6 l5.3 11.2 12.2 1.6 -9 8.4 2.3 12.1 -10.8 -5.9 -10.8 5.9 2.3 -12.1 -9 -8.4 12.2 -1.6 Z" fill="#b06bff"/></svg>`;
-                    const creds = [
-                        { ic: icAtom,   col: '#19e5ff', n: 'Quantum Computing', p: 70, tag: 'RARE' },
-                        { ic: icShield, col: '#00ff41', n: 'Cybersecurity',     p: 85, tag: 'EPIC' },
-                        { ic: icChart,  col: '#e6b422', n: 'Management',        p: 60, tag: 'UNCOMMON' },
-                        { ic: icStar,   col: '#b06bff', n: '…and more',         p: 45, tag: 'QUEST' }
-                    ];
-                    const badges = creds.map((c,i) => {
-                        const off = (CIRC * (1 - c.p/100)).toFixed(1);
-                        return `<div class="cr-badge b${i+1}">
-                            <div class="cr-medal">
-                                <div class="cr-shine"></div>
-                                <span class="cr-sparkle" style="top:2%; right:8%;">✦</span>
-                                <span class="cr-sparkle" style="bottom:8%; left:2%; animation-delay:1.1s;">✧</span>
-                                <svg viewBox="0 0 120 120">
-                                    <circle cx="60" cy="60" r="52" fill="#0e1730" stroke="rgba(255,255,255,0.08)" stroke-width="8"/>
-                                    <circle class="cr-ring-fill" cx="60" cy="60" r="52" fill="none" stroke="${c.col}" stroke-width="8" stroke-linecap="round"
-                                        transform="rotate(-90 60 60)" style="--circ:${CIRC}; --off:${off};"/>
-                                </svg>
-                                <div class="cr-ic">${c.ic}</div>
-                            </div>
-                            <div class="cr-name">${c.n}</div>
-                            <div class="cr-pct">${c.p}% XP · ${c.tag}</div>
-                        </div>`;
-                    }).join('');
-                    const OWL = `<svg class="cr-owl" viewBox="0 0 100 118">
-                        <rect x="20" y="100" width="60" height="14" rx="2" fill="#7a4a2a"/><rect x="24" y="90" width="52" height="12" rx="2" fill="#9c6234"/>
-                        <ellipse cx="50" cy="62" rx="34" ry="38" fill="#8a6a4a" stroke="#6b4f34" stroke-width="2"/>
-                        <path d="M20 38 L34 52 L16 54 Z" fill="#8a6a4a"/><path d="M80 38 L66 52 L84 54 Z" fill="#8a6a4a"/>
-                        <ellipse cx="50" cy="78" rx="22" ry="24" fill="#c9a978"/>
-                        <circle cx="38" cy="56" r="13" fill="#fff"/><circle cx="62" cy="56" r="13" fill="#fff"/>
-                        <circle cx="38" cy="56" r="6" fill="#222"/><circle cx="62" cy="56" r="6" fill="#222"/>
-                        <rect class="lid" x="25" y="43" width="26" height="26" rx="12" fill="#8a6a4a"/>
-                        <rect class="lid" x="49" y="43" width="26" height="26" rx="12" fill="#8a6a4a"/>
-                        <path d="M50 62 l6 7 -12 0 Z" fill="#e6a020"/>
-                        <path d="M18 80 Q8 86 14 96" fill="none" stroke="#6b4f34" stroke-width="4"/><path d="M82 80 Q92 86 86 96" fill="none" stroke="#6b4f34" stroke-width="4"/>
-                        <!-- graduation cap -->
-                        <path d="M18 24 L50 12 L82 24 L50 36 Z" fill="#141a2e" stroke="#0a0e1c" stroke-width="1.5"/>
-                        <path d="M50 36 L50 24" stroke="#e6b422" stroke-width="2"/>
-                        <path d="M74 28 L74 42" stroke="#e6b422" stroke-width="2"/><circle cx="74" cy="43" r="3" fill="#e6b422"/>
-                    </svg>`;
                     return `<div class="nx-scene cr-scene">
-                        <div class="cr-level"><span class="lvstar">★</span> LEVEL 7 · LIFELONG LEARNER</div>
-                        <div class="cr-xpbar"><i></i></div>
-                        <div class="cr-badges">${badges}</div>
-                        ${OWL}
-                        <div class="cr-xp-pop">+250 XP</div>
+                      <div class="cr-level"><span class="lvstar">★</span> LEVEL 7 · CURIOSITY UNLOCKED</div>
+
+                      <svg class="cr-const" viewBox="0 0 560 400" preserveAspectRatio="xMidYMid meet" role="img" aria-label="Curiosity core wired to four learning areas and three core traits">
+                        <defs>
+                          <radialGradient id="crCoreG" cx="38%" cy="30%" r="74%">
+                            <stop offset="0" stop-color="#eafff5"/>
+                            <stop offset="22%" stop-color="#3dfb9a"/>
+                            <stop offset="60%" stop-color="#0bbf6a"/>
+                            <stop offset="100%" stop-color="#04361f"/>
+                          </radialGradient>
+                          <linearGradient id="crWire" x1="0" y1="0" x2="1" y2="0">
+                            <stop offset="0" stop-color="rgba(0,255,65,0.85)"/>
+                            <stop offset="100%" stop-color="rgba(0,212,255,0.35)"/>
+                          </linearGradient>
+                        </defs>
+
+                        <!-- faint starfield -->
+                        <g class="cr-stars" fill="#bfe9ff">
+                          <circle cx="70" cy="120" r="1.3"/><circle cx="140" cy="200" r="1"/><circle cx="210" cy="128" r="1.2"/>
+                          <circle cx="330" cy="112" r="1"/><circle cx="470" cy="150" r="1.3"/><circle cx="505" cy="250" r="1"/>
+                          <circle cx="90" cy="286" r="1.1"/><circle cx="360" cy="272" r="1.2"/><circle cx="255" cy="214" r="1"/>
+                          <circle cx="410" cy="322" r="1.1"/><circle cx="180" cy="346" r="1"/><circle cx="34" cy="204" r="1.2"/>
+                        </g>
+
+                        <!-- connection lines: core(280,190) -> each satellite. pathLength=1 so dash math is uniform -->
+                        <g class="cr-wires" fill="none" stroke="url(#crWire)" stroke-width="1.6" stroke-linecap="round">
+                          <path class="cr-wire" style="--d:.30s" pathLength="1" d="M280 190 L150 96"/>
+                          <path class="cr-wire" style="--d:.42s" pathLength="1" d="M280 190 L252 90"/>
+                          <path class="cr-wire" style="--d:.54s" pathLength="1" d="M280 190 L348 90"/>
+                          <path class="cr-wire" style="--d:.66s" pathLength="1" d="M280 190 L450 100"/>
+                          <path class="cr-wire" style="--d:.80s" pathLength="1" d="M280 190 L128 300"/>
+                          <path class="cr-wire" style="--d:.94s" pathLength="1" stroke="#00ff9c" stroke-width="2.2" d="M280 190 L280 336"/>
+                          <path class="cr-wire" style="--d:1.08s" pathLength="1" d="M280 190 L432 300"/>
+                        </g>
+
+                        <!-- travelling data pulses (offset-path per pulse, flow core -> node) -->
+                        <g class="cr-pulses" fill="#eafff4">
+                          <circle class="cr-pulse" r="2.6" style="offset-path:path('M280 190 L150 96');  --pd:1.0s"/>
+                          <circle class="cr-pulse" r="2.6" style="offset-path:path('M280 190 L252 90');  --pd:1.15s"/>
+                          <circle class="cr-pulse" r="2.6" style="offset-path:path('M280 190 L348 90');  --pd:1.3s"/>
+                          <circle class="cr-pulse" r="2.6" style="offset-path:path('M280 190 L450 100'); --pd:1.45s"/>
+                          <circle class="cr-pulse" r="2.6" style="offset-path:path('M280 190 L128 300'); --pd:1.6s"/>
+                          <circle class="cr-pulse" r="2.6" style="offset-path:path('M280 190 L280 336'); --pd:1.75s"/>
+                          <circle class="cr-pulse" r="2.6" style="offset-path:path('M280 190 L432 300'); --pd:1.9s"/>
+                        </g>
+
+                        <!-- AREA nodes (kept education areas) + SVG-text labels, all inside the viewBox -->
+                        ${[
+                          {x:150,y:96, col:'#19e5ff', p:70, n:'Quantum', full:'Quantum Computing', tag:'RARE',
+                            ic:'<circle cx="0" cy="0" r="2.6" fill="#19e5ff"/><g fill="none" stroke="#19e5ff" stroke-width="1.5"><ellipse rx="10" ry="4"/><ellipse rx="10" ry="4" transform="rotate(60)"/><ellipse rx="10" ry="4" transform="rotate(120)"/></g>', lx:150, ly:66},
+                          {x:252,y:90, col:'#00ff41', p:85, n:'Cybersecurity', full:'Cybersecurity', tag:'EPIC',
+                            ic:'<path d="M0 -11 L9 -7 V2 Q9 9 0 13 Q-9 9 -9 2 V-7 Z" fill="none" stroke="#00ff41" stroke-width="1.8"/><path d="M-4.5 1 l3 3 L6 -3" fill="none" stroke="#00ff41" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>', lx:252, ly:60},
+                          {x:348,y:90, col:'#e6b422', p:60, n:'Management', full:'Management', tag:'UNCOMMON',
+                            ic:'<g fill="#e6b422"><rect x="-9" y="1" width="4.5" height="9"/><rect x="-2.2" y="-3" width="4.5" height="13"/><rect x="4.6" y="-8" width="4.5" height="18"/></g>', lx:348, ly:60},
+                          {x:450,y:100, col:'#b06bff', p:45, n:'…and more', full:'…and more', tag:'QUEST',
+                            ic:'<path d="M0 -10 l2.9 6.1 6.7 .9 -4.9 4.6 1.2 6.6 -5.9 -3.2 -5.9 3.2 1.2 -6.6 -4.9 -4.6 6.7 -.9 Z" fill="#b06bff"/>', lx:450, ly:70}
+                        ].map((a,i)=>{
+                          const C = 2*Math.PI*15; const off=(C*(1-a.p/100)).toFixed(1);
+                          return `<g class="cr-node cr-area" style="--nd:${(0.55+i*0.14).toFixed(2)}s">
+                            <g transform="translate(${a.x} ${a.y})">
+                              <title>${a.full} — ${a.p}% XP · ${a.tag}</title>
+                              <circle r="17" fill="#0e1730" stroke="rgba(255,255,255,0.10)" stroke-width="3"/>
+                              <circle class="cr-ring" r="15" fill="none" stroke="${a.col}" stroke-width="3" stroke-linecap="round"
+                                transform="rotate(-90)" style="--circ:${C.toFixed(1)}; --off:${off};"/>
+                              <g class="cr-nic">${a.ic}</g>
+                            </g>
+                            <text class="cr-albl-n" x="${a.lx}" y="${a.ly}" text-anchor="middle">${a.n}</text>
+                            <text class="cr-albl-p" x="${a.lx}" y="${a.ly+11}" text-anchor="middle" fill="${a.col}">${a.p}% XP</text>
+                          </g>`;
+                        }).join('')}
+
+                        <!-- TRAIT crests (lower arc) — personal qualities, no % -->
+                        <g class="cr-trait" style="--td:1.15s" transform="translate(128 300)">
+                          <polygon class="crest" points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="rgba(0,255,65,0.10)" stroke="#00ff41" stroke-width="1.6"/>
+                          <g class="crest-ic" fill="none" stroke="#00ff41" stroke-width="2" stroke-linecap="round"><path d="M-7 3 q0 -6 6 -6 q6 0 6 6"/><path d="M-5 3 q0 -4 5 -4 q5 0 5 4"/><circle cx="-4" cy="-6" r="2.4"/><circle cx="4" cy="-6" r="2.4"/></g>
+                          <text class="cr-tlbl" x="0" y="34" text-anchor="middle" fill="#00ff41">TEAMWORK</text>
+                        </g>
+                        <g class="cr-trait" style="--td:1.3s" transform="translate(280 336)">
+                          <polygon class="crest" points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="rgba(230,180,34,0.12)" stroke="#e6b422" stroke-width="1.6"/>
+                          <g class="crest-ic" stroke="#e6b422" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"><path d="M0 -12 L0 8"/><path d="M-6 -5 L0 -12 L6 -5"/><path d="M-7 11 L7 11"/></g>
+                          <text class="cr-tlbl" x="0" y="34" text-anchor="middle" fill="#e6b422">COURAGE</text>
+                        </g>
+                        <g class="cr-trait" style="--td:1.45s" transform="translate(432 300)">
+                          <polygon class="crest" points="0,-20 17,-10 17,10 0,20 -17,10 -17,-10" fill="rgba(0,212,255,0.10)" stroke="#00d4ff" stroke-width="1.6"/>
+                          <g class="crest-ic" fill="none" stroke="#00d4ff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M-11 0 l5 -4 6 3 6 -3 5 4"/><path d="M-6 -4 l6 5 6 -5"/></g>
+                          <text class="cr-tlbl" x="0" y="34" text-anchor="middle" fill="#00d4ff">TRUST</text>
+                        </g>
+                      </svg>
+
+                      <!-- CURIOSITY CORE — HTML overlay for kanji font control; anchored at 50% / 47.5% (SVG 280,190) -->
+                      <div class="cr-core">
+                        <span class="cr-halo"></span>
+                        <svg viewBox="0 0 120 120" class="cr-core-svg" aria-hidden="true">
+                          <circle class="cr-r1" cx="60" cy="60" r="54" fill="none" stroke="rgba(0,212,255,0.55)" stroke-width="1.4" stroke-dasharray="7 9"/>
+                          <circle class="cr-r2" cx="60" cy="60" r="44" fill="none" stroke="rgba(0,255,65,0.5)" stroke-width="1.4" stroke-dasharray="4 8"/>
+                          <circle class="cr-disc" cx="60" cy="60" r="34" fill="url(#crCoreG)"/>
+                          <ellipse class="cr-gloss" cx="49" cy="45" rx="17" ry="9" fill="rgba(255,255,255,0.5)"/>
+                          <circle cx="60" cy="60" r="34" fill="none" stroke="rgba(255,255,255,0.28)" stroke-width="1"/>
+                          <g class="cr-mag" stroke-linecap="round">
+                            <circle cx="56" cy="55" r="13.5" fill="rgba(3,32,21,0.30)" stroke="#f2fff8" stroke-width="3.4"/>
+                            <line x1="65.5" y1="64.5" x2="76" y2="75" stroke="#f2fff8" stroke-width="4.4"/>
+                            <path class="cr-mag-tw" d="M53 51 l1.5 3.1 3.1 1.5 -3.1 1.5 -1.5 3.1 -1.5 -3.1 -3.1 -1.5 3.1 -1.5 Z" fill="#ffffff"/>
+                          </g>
+                        </svg>
+                        <span class="cr-orbiters" aria-hidden="true">
+                          <i style="--a:0deg"><b>?</b></i>
+                          <i style="--a:120deg"><b>✦</b></i>
+                          <i style="--a:240deg"><b>✧</b></i>
+                        </span>
+                        <span class="cr-word">CURIOSITY</span>
+                      </div>
+
+                      <!-- 50+ HRS count-up, reads WITH the core -->
+                      <div class="cr-hrs" role="text" aria-label="50 plus hours of education">
+                        <span class="num" data-to="50">0</span><span class="plus">+</span>
+                        <span class="lbl">HRS OF<br>EDUCATION</span>
+                      </div>
+
+                      <!-- curiosity mindset message -->
+                      <div class="cr-msg">Curious by default — eager to <b>explore new areas right across IBM</b>.</div>
                     </div>`;
+                },
+                after: (stage) => {
+                    const numEl = stage.querySelector('.cr-hrs .num');
+                    const chip  = stage.querySelector('.cr-hrs');
+                    if (!numEl) return;
+                    const target = parseInt(numEl.dataset.to, 10) || 50;
+                    const reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                    if (reduce) { numEl.textContent = target; return; }   // jump straight to final value
+                    const dur = 1400;                                    // count-up duration
+                    // Timer-based tween (fires even if the tab is briefly backgrounded,
+                    // and avoids any rAF timestamp-origin assumptions). Starts ~1.4s in,
+                    // synced with the chip's CSS fade-in.
+                    setTimeout(() => {
+                        if (!numEl.isConnected) return;                  // modal closed during the delay
+                        const start = performance.now();
+                        const iv = setInterval(() => {
+                            if (!numEl.isConnected) { clearInterval(iv); return; }  // closed mid-count — no leak
+                            const t = Math.min(1, (performance.now() - start) / dur);
+                            const eased = 1 - Math.pow(1 - t, 3);        // easeOutCubic
+                            numEl.textContent = Math.round(eased * target);
+                            if (t >= 1) { clearInterval(iv); if (chip && chip.isConnected) chip.classList.add('pop'); }
+                        }, 40);
+                    }, 1400);
                 }
             },
             {
@@ -4001,6 +4233,7 @@
             document.getElementById('nx-desc').innerHTML = s.desc;
             const stage = document.getElementById('nx-stage');
             stage.innerHTML = s.build(); // fresh insert restarts all scene animations
+            if (typeof s.after === 'function') s.after(stage);
             document.getElementById('next-modal').classList.add('open');
             const nav = document.querySelector('.nav-controls'); // clear the floating nav off the scene
             if (nav) nav.style.visibility = 'hidden';
@@ -5053,70 +5286,104 @@
             }, 100);
         });
 
-        /* ===== Feedback from IBMers (slide 5) — summarised wall, all voices at once =====
-           Names stay classified: each card shows a photo, a short summary of the feedback,
-           and an anonymised role label that "decrypts" into place on reveal. */
-        const FB_DATA = [
-            { photo: 'photos/georgie.jpg', pre: 'CSS', role: 'LEADERSHIP',
-              quote: "Absolutely outstanding — already making a real difference." },
-            { photo: 'photos/georgie.jpg', pre: 'CSS', role: 'LEADERSHIP',
-              quote: "Determination, willingness and kindness — all superpowers." },
-            { photo: 'photos/stu.jpg', pre: 'CSS', role: 'COLLEAGUE',
-              quote: "An example IBM intern — a very tough act to follow!" },
-            { photo: 'photos/katie.jpg', pre: 'CSS', role: 'LEADERSHIP',
-              quote: "Such motivation and passion — a real inspiration." },
-            { photo: 'photos/markh.jpg', pre: 'CSS', role: 'LEADERSHIP',
-              quote: "Very professional, a great listener with an engaging style." },
-            { photo: 'photos/Hafsa.jpg', pre: 'CSS', role: 'COLLEAGUE',
-              quote: "Fun, energetic and reliable — a real asset to CSS." },
-            { photo: 'photos/Niall.jpg', pre: 'CSS', role: 'COLLEAGUE',
-              quote: "Clear, concise, professional — and great to have around." },
-            { photo: 'photos/john.jpg', pre: 'CSS', role: 'COLLEAGUE',
-              quote: "Structured, measured, always willing to learn." },
-            { photo: 'photos/Josh.jpg', pre: 'CSS', role: 'COLLEAGUE',
-              quote: "Proactive and keen — sharpened our G-Cloud positioning." },
-            { photo: 'photos/stu.jpg', pre: 'CSS', role: 'COLLEAGUE',
-              quote: "Sincerely cares about every team member." },
-            { photo: 'photos/Hafsa.jpg', pre: 'CSS', role: 'COLLEAGUE',
-              quote: "Brings such positive energy every day." },
-            { photo: 'photos/georgie.jpg', pre: 'CSS', role: 'LEADERSHIP',
-              quote: "A genuine credit to himself and his family." }
+        /* ===== Feedback from IBMers (slide 5) — SPOTLIGHT ON THREE + QUIET STRIP =====
+           Three named, photographed hero testimonials (Georgie, Mark H, John) take the stage,
+           each with its own accent colour. ONE signature motion: a slow spotlight that lights a
+           single hero at a time (lift + glow + sheen wipe), pausing on hover and driven by a click.
+           The remaining colleagues run as a slow, anonymous marquee below. All motion is disabled
+           under prefers-reduced-motion. stopFeedbackAuto() really clears the timer. */
+        const FB_HEROES = [
+            { name: 'Georgie', role: 'CSS Leadership', accent: 'a-gold', photo: 'photos/georgie.jpg', phClass: '',
+              quote: "Absolutely outstanding. His determination, willingness and kindness are all superpowers — he's already making a significant difference, and I'm hugely proud to work alongside him." },
+            { name: 'Mark H', role: 'CSS Leadership', accent: 'a-cyan', photo: 'photos/markh.jpg', phClass: '',
+              quote: "Very professional and a very good listener. He understands the detail, takes careful notes, and has a really engaging style." },
+            { name: 'John', role: 'CSS · Senior Colleague', accent: 'a-green', photo: 'photos/john.jpg', phClass: 'ph-john',
+              quote: "Willing to step outside his comfort zone to learn new skills. Structured and measured in his approach — he's been, and continues to be, a great asset to CSS." }
         ];
 
-        // Positions (% of the stage) for the drifting messages — ringed around the
-        // central character, deliberately clear of the centre so they never crowd them.
-        const FB_POS = [
-            { x: 50, y: 16 }, { x: 67, y: 20 }, { x: 84, y: 33 },
-            { x: 85, y: 52 }, { x: 84, y: 71 }, { x: 67, y: 83 },
-            { x: 50, y: 86 }, { x: 33, y: 83 }, { x: 16, y: 71 },
-            { x: 15, y: 52 }, { x: 16, y: 33 }, { x: 33, y: 20 }
+        // The other kind voices — kept anonymous, shown as a gentle ticker.
+        const FB_QUIPS = [
+            "Such motivation and passion — a real inspiration to work with.",
+            "An example IBM intern — a very tough act to follow!",
+            "Fun, energetic and reliable — a real asset to CSS.",
+            "Proactive and keen — sharpened our G-Cloud go-to-market.",
+            "Clear, concise and professional — and great to have around."
         ];
+
+        let fbSweepTimer = null;
+        let fbLitIndex = -1;
+        let fbHovering = false;
+        const FB_STEP_MS = 2600;
+
+        function fbReduceMotion() {
+            return window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        }
 
         function initFeedback() {
-            // Build the whole appreciation wall at once (once per load).
-            const grid = document.getElementById('fb-grid');
-            if (grid && !grid.childElementCount) {
-                grid.innerHTML = FB_DATA.map((f, i) => {
-                    const lead = f.role === 'LEADERSHIP';
-                    const tilt = (((i % 2) ? 1 : -1) * (1.4 + (i % 3) * 0.5)).toFixed(1);
-                    return `<figure class="fb-tile ${lead ? 'role-lead' : 'role-col'}" style="--i:${i}; --tilt:${tilt}deg">`
-                        + `<span class="fb-tile-role">${lead ? 'Leadership' : 'Colleague'}</span>`
-                        + `<blockquote>${f.quote}</blockquote></figure>`;
-                }).join('');
+            const heroes = document.getElementById('fb-heroes');
+            if (!heroes) return;
+            if (!heroes.childElementCount) {
+                heroes.innerHTML = FB_HEROES.map((f, i) =>
+                    `<figure class="fb-hero ${f.accent}" style="--i:${i}" data-i="${i}">`
+                    + `<span class="fb-photo ${f.phClass}">`
+                    +   `<img src="${f.photo}" alt="${f.name}" loading="lazy" `
+                    +   `onerror="this.parentNode.classList.add('is-placeholder');this.parentNode.textContent='+';">`
+                    + `</span>`
+                    + `<span class="fb-name">${f.name}</span>`
+                    + `<span class="fb-role2">${f.role}</span>`
+                    + `<blockquote>${f.quote}</blockquote>`
+                    + `<span class="fb-verified">✓ <b>verified</b> · shared with permission</span>`
+                    + `</figure>`
+                ).join('');
+
+                // Pause the spotlight while a card is being read; click to light on demand.
+                heroes.addEventListener('mouseover', e => { if (e.target.closest('.fb-hero')) fbHovering = true; });
+                heroes.addEventListener('mouseout',  e => { if (e.target.closest('.fb-hero')) fbHovering = false; });
+                heroes.addEventListener('click', e => {
+                    const card = e.target.closest('.fb-hero');
+                    if (card) fbLightCard(parseInt(card.dataset.i, 10));
+                });
             }
-            // Ambient floating hearts (once per load)
-            const hearts = document.getElementById('fb-wall-hearts');
-            if (hearts && !hearts.childElementCount) {
-                const hcols = ['#ff6b8a', '#e6b422', '#00ff41', '#19e5ff'];
-                let hh = '';
-                for (let i = 0; i < 12; i++) {
-                    const c = hcols[i % hcols.length], sz = (12 + Math.random() * 15).toFixed(0);
-                    hh += `<span style="left:${(Math.random()*94 + 3).toFixed(1)}%;bottom:${(Math.random()*70).toFixed(1)}%;`
-                        + `font-size:${sz}px;color:${c};animation-duration:${(7 + Math.random()*7).toFixed(1)}s;`
-                        + `animation-delay:${(Math.random()*8).toFixed(1)}s;">${i % 2 ? '♥' : '♡'}</span>`;
-                }
-                hearts.innerHTML = hh;
+
+            // Populate the anonymous ticker (duplicated once for a seamless marquee loop).
+            const track = document.getElementById('fb-track');
+            if (track && !track.childElementCount) {
+                const one = FB_QUIPS.map(q =>
+                    `<span class="fb-quip"><span class="fb-dot"></span>${q}<span class="fb-anon">— CSS colleague</span></span>`
+                ).join('');
+                track.innerHTML = one + one; // two copies → -50% translate loops seamlessly
             }
+
+            startFeedbackSweep();
         }
-        function stopFeedbackAuto() { /* no-op: the wall has no timers */ }
+
+        function fbCards() { return document.querySelectorAll('#fb-heroes .fb-hero'); }
+
+        function fbLightCard(n) {
+            const cards = fbCards();
+            if (!cards.length) return;
+            if (fbLitIndex >= 0 && cards[fbLitIndex]) cards[fbLitIndex].classList.remove('fb-lit');
+            fbLitIndex = ((n % cards.length) + cards.length) % cards.length;
+            cards[fbLitIndex].classList.add('fb-lit');
+        }
+
+        function startFeedbackSweep() {
+            const cards = fbCards();
+            if (!cards.length) return;
+            // The one signature ambient motion — disabled under reduced-motion.
+            if (fbReduceMotion() || fbSweepTimer) return;
+            if (fbLitIndex < 0) fbLightCard(0); // light the first hero immediately — no dead beat
+            fbSweepTimer = setInterval(() => {
+                if (fbHovering) return; // don't interrupt active reading
+                fbLightCard(fbLitIndex + 1);
+            }, FB_STEP_MS);
+        }
+
+        function stopFeedbackAuto() {
+            if (fbSweepTimer) { clearInterval(fbSweepTimer); fbSweepTimer = null; }
+            const lit = document.querySelector('#fb-heroes .fb-hero.fb-lit');
+            if (lit) lit.classList.remove('fb-lit');
+            fbLitIndex = -1;
+            fbHovering = false;
+        }
     </script>
